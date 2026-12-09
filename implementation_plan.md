@@ -1,151 +1,139 @@
-# [TECH SPEC] [FEAT] Issue #3: Penyelarasan Token Penpot, Splash Screen, & Shell Navigasi 4 Tab Flutter (E1-S1b)
-- **Target GitHub Issue:** [#3](https://github.com/nkeman200-netizen/toko-bunga-ach/issues/3)
-- **Branch Terkait:** `feature/issue-3-splash-shell-4-tab-penpot`
-- **Traceability (`PRD.md`):** `[Covers: FR-1, RULE-1, RULE-10, RULE-15, DEC-9, DEC-10]`
-- **Arsip Permanen:** `docs/specs/issue-03-feat-splash-shell-4-tab-penpot.md`
-- **Prasasti Epik Terkait:** `docs/epics/e1-s1-fondasi-aplikasi.md` *(Fase 2 penutup dari 2)*
+# [TECH SPEC] [FEAT] Issue #5: Backend REST API Autentikasi Token DB, OTP Email SMTP, AuthFilter, & RoleFilter (`E1-S2a`)
+- **Target GitHub Issue:** #5 (`https://github.com/nkeman200-netizen/toko-bunga-ach/issues/5`)
+- **Branch Terkait:** `feature/issue-5-backend-auth-token-rbac`
+- **Traceability (`PRD.md`):** `[Covers: FR-2, FR-3, FR-4, RULE-10, RULE-11]`
+- **Prasasti Epik:** `docs/epics/e1-s2-autentikasi-dan-mode-role.md` (Fase 1 dari 2)
+- **Arsip Permanen:** `docs/specs/issue-05-feat-backend-auth-token-rbac.md`
 
 ---
 
-## 1. Ringkasan Konsensus Arsitektur & Konteks Audit
-Berdasarkan sesi `/design-review #3`, empat keputusan arsitektur & desain visual berikut telah disahkan:
-1. **Shell Navigasi & Reusability:** `MainShellScreen` memakai **`IndexedStack`** (4 tab: `Beranda | Favorit | Pesanan | Akun` yang dikelola `NavigationProvider` `ChangeNotifier`) agar posisi gulir `Beranda` tidak ter-reset saat pindah tab, serta **1 widget reusable `GuestPromptView`** untuk seluruh 5 titik privat (`Favorit`, `Pesanan`, `Akun`, serta halaman push `Keranjang` & `Notifikasi`).
-2. **Keamanan Timer `SplashScreen`:** Menggunakan `Timer` (`dart:async`) dengan `_timer?.cancel()` pada `dispose()`, pengecekan `if (!mounted) return;` sebelum `Navigator.pushReplacement`, serta parameter konstruktor opsional (`duration` default `1500 ms`, `autoNavigate` default `true`) agar 100% bebas error `Timer still pending` pada `flutter_test` & Golden Tests.
-3. **Arah Visual *Editorial Botani Halus* (`[DDR-2026-12-09]`):**
-   - `brandPrimary: #000000` (CTA utama & indikator tab aktif — efek galeri agar warna hijau daun di foto produk menjadi bintang utama & harmonis dengan `logo_tunas_mekar_jaya.png`).
-   - `brandSecondary: #067647` (hijau botani gelap — menggantikan biru korporat `#19499F` pada Penpot untuk tautan sekunder, fokus aksi, & identitas botani di layar tanpa foto).
-   - Netral Penpot: `canvasPrimary: #FFFFFF`, `surfaceSoft: #F5F8F5`, `surfaceWarmPaper: #FAFAF8`, `borderSubtle: #E5E5E5`, `inkPrimary: #20242A`, `inkMuted: #666666`, `stateSuccess: #067647`, `stateWarning: #B54708`, `stateDanger: #B42318`.
-   - Tipografi mempertahankan 4 file `.ttf` statis **`PlusJakartaSans`** (`mobile/assets/fonts/`) agar karakter visual tetap hangat/butik dan *Golden Tests* bebas *font-rendering drift*.
-4. **Viewport & Golden Tests:** Standar viewport uji **`390×844`** (lebih ketat `12 px` dari papan Penpot `402×874` untuk menangkap *overflow* teks sejak dini), menggantikan `BootstrapPlaceholderScreen` & `bootstrap_light_theme.png` dengan **3 Golden produksi** (`splash_screen.png`, `beranda_guest.png`, `guest_prompt.png`).
+## 1. Tujuan & Konsensus Arsitektur Terkunci
+Membangun lapisan autentikasi, pemulihan kata sandi berbasis OTP email nyata, dan otorisasi peran (`customer`, `staff`, `owner`) pada Backend CodeIgniter 4 secara datar dan linear (`academic tier`) berdasarkan konsensus `/design-review #5`:
 
-### Sisi Gelap & Biaya Teknis yang Diterima
-- **Selisih Nama Font & Warna Aksen dengan Penpot Lama:** Karena `brandSecondary` direvisi dari biru `#19499F` menjadi hijau botani `#067647` dan font tetap `PlusJakartaSans`, tim wajib mencatat entri `[DDR-2026-12-09]` di `.agents/rules/DESIGN.md` serta menyelaraskan token Penpot saat `/prototype` agar tidak ada dua versi kebenaran.
-- **Disiplin Ruang Horizontal di `390 dp`:** Huruf `PlusJakartaSans` sedikit lebih lebar dibanding `Inter`; kartu preview, label tab bawah, dan tombol di `390×844` wajib memakai `maxLines` + `TextOverflow.ellipsis` dan `SingleChildScrollView`/`ListView` agar nol `RenderFlex overflow`.
+1. **Distribusi Sesi Antar-Filter (`AuthContext`):** `AuthFilter` memverifikasi header `Authorization: Bearer <token>`, memanggil **`AuthContext::clear()`** pada baris pertama `before()`, memvalidasi token di `user_tokens` + status `users.is_active == 1`, lalu menyimpan user aman & token aktif ke `AuthContext` agar `RoleFilter` dan `AuthController` cukup membaca dari memori tanpa query ganda maupun risiko header spoofing.
+2. **Amplop JSON Tunggal (`BaseApiController`) & `Cors`:** Seluruh endpoint API mewarisi `BaseApiController` dan menggunakan amplop seragam `{ "success": bool, "message": string, "data"?: ..., "errors"?: ... }`; filter `cors` diaktifkan pada `api/*` di `Filters.php` & `Cors.php`.
+3. **Tabel OTP Terpisah (`password_reset_otps`) & `OtpMailer`:** Menggunakan `UNIQUE(email)` (*1 baris OTP aktif per email*), jeda kirim ulang **60 detik**, kedaluwarsa **10 menit**, pesan netral `200` bila email belum terdaftar (anti-enumerasi), serta `OtpMailer` tipis berbasis `Services::email()` yang di-stub melalui `Services::injectMock('email', ...)` di PHPUnit.
 
 ---
 
-## 🎨 Kontrak Antarmuka (Input Wajib untuk `/prototype` & *Visual Contract Gate*)
+## 2. Verifikasi Skema MySQL Aktual & Tabel Baru
+### A. Tabel Eksisting (Diverifikasi via MCP MySQL pada `db_tmj_ac`)
+- **`users`**: `id` (`int unsigned PK AI`), `nama` (`varchar(100)`), `email` (`varchar(120) UNI`), `no_hp` (`varchar(20) NULL`), `password_hash` (`varchar(255)`), `role` (`enum('customer','staff','owner') DEFAULT 'customer'`), `is_active` (`tinyint(1) DEFAULT 1`), `created_at` (`datetime NULL`), `updated_at` (`datetime NULL`).
+- **`user_tokens`**: `id` (`int unsigned PK AI`), `user_id` (`int unsigned FK -> users.id ON DELETE CASCADE`), `token` (`varchar(64) UNI`), `expires_at` (`datetime NULL`), `created_at` (`datetime NULL`).
 
-### 1. Daftar Field Data yang Sah Tampil
-- **`SplashScreen` (`01 — Splash`):**
-  - Gambar logo resmi `assets/images/logo_tunas_mekar_jaya.png`
-  - Judul toko: `"Tunas Mekar Jaya"`
-  - Subjudul resmi: `"Katalog & Pemesanan Tanaman Hias Praktis, Segar, dan Terpercaya"`
-- **`MainShellScreen` (`07a`):**
-  - App Bar kiri: Judul dinamis sesuai tab aktif (`"Beranda"`, `"Favorit"`, `"Pesanan"`, `"Akun"`)
-  - App Bar kanan: Ikon **Keranjang** (`Icons.shopping_cart_outlined`, tooltip `"Keranjang"`) dan ikon **Notifikasi** (`Icons.notifications_none_outlined`, tooltip `"Notifikasi"`)
-  - Navigasi bawah (4 tab): `Beranda`, `Favorit`, `Pesanan`, `Akun`
-- **`BerandaGuestScreen` (`07a` & `07b`):**
-  - Banner offline kondisional (`isOffline == true`): teks `"Tidak ada koneksi internet"` + tombol `"Coba Lagi"`
-  - Kolom pencarian (read-only/tappable preview): placeholder `"Cari tanaman hias, pot, atau media tanam..."`
-  - Judul seksi: `"Katalog Pilihan"`
-  - 2 Kartu preview statis (menunggu API `E2-S3`):
-    1. `"Monstera Deliciosa"` | meta `"Pot 20 cm • Media sekam"` | harga `"Rp 145.000"` (`AppTheme.tabular`)
-    2. `"Pot Terakota Polos"` | meta `"Diameter 20 cm • Stok 12"` | harga `"Rp 35.000"` (`AppTheme.tabular`)
-- **`GuestPromptView` (`07c`–`07g` — dipakai di tab `Favorit`, `Pesanan`, `Akun`, serta halaman push `Keranjang` & `Notifikasi`):**
-  - Ikon lingkaran lembut (`surfaceSoft` `#F5F8F5` + ikon `#067647`)
-  - Judul & deskripsi spesifik per konteks:
-    - **Favorit (`07c`):** `"Simpan Tanaman Favoritmu"` — `"Masuk untuk menyimpan daftar tanaman incaranmu di sini."`
-    - **Pesanan (`07d`):** `"Pantau Pesananmu di Sini"` — `"Masuk untuk melihat status pembayaran, pengiriman, dan riwayat belanja."`
-    - **Akun (`07e`):** `"Masuk ke Tunas Mekar Jaya"` — `"Masuk atau buat akun untuk mulai memesan tanaman hias."`
-    - **Keranjang (`07f`):** `"Keranjang Belanja"` — `"Masuk untuk menambahkan tanaman ke keranjang dan mulai checkout."`
-    - **Notifikasi (`07g`):** `"Kotak Masuk Notifikasi"` — `"Masuk untuk menerima kabar pembayaran, pengiriman, dan status pesananmu."`
-  - 2 Tombol aksi: `"Masuk"` (primary `#000000`) & `"Daftar Akun"` (outlined `#000000` / `#20242A`)
-
-### 2. Daftar Tombol Aksi & Handler Tujuannya
-- **Transisi Otomatis `SplashScreen`:** Setelah `1500 ms`, memanggil `Navigator.of(context).pushReplacement(...)` menuju `MainShellScreen`.
-- **4 Tab Bawah (`Beranda | Favorit | Pesanan | Akun`):** Memanggil `NavigationProvider.setIndex(index)` untuk berpindah slot `IndexedStack`.
-- **Ikon Keranjang (App Bar):** Memanggil `Navigator.of(context).push(...)` ke `GuestPromptScreen` bertajuk `"Keranjang"` (`07f`).
-- **Ikon Notifikasi (App Bar):** Memanggil `Navigator.of(context).push(...)` ke `GuestPromptScreen` bertajuk `"Notifikasi"` (`07g`).
-- **Tombol `"Masuk"` / `"Daftar Akun"` di `GuestPromptView`:** Menampilkan `SnackBar` sopan (`"Fitur masuk dan daftar akun akan aktif pada tahap autentikasi (E1-S2)."`), siap diganti navigasi langsung ke `LoginScreen`/`RegisterScreen` pada `E1-S2`.
-- **Kolom Pencarian & Kartu Preview di `BerandaGuestScreen`:** Menampilkan `SnackBar` sopan (`"Pencarian dan detail katalog dinamis akan aktif pada tahap Etalase (E2-S3)."`).
-- **Tombol `"Coba Lagi"` pada Banner Offline (`07b`):** Memicu callback `onRetry` (default menampilkan `SnackBar` `"Memeriksa koneksi..."` atau menonaktifkan banner saat diuji).
-
-### 3. Spesifikasi 5 State Wajib (`DESIGN.md`)
-1. **Default:** `BerandaGuestScreen` (`07a`) menampilkan kolom cari + 2 kartu preview lengkap dalam `ListView`; `MainShellScreen` menampilkan tab aktif tegas (`#000000`).
-2. **Loading:** `SplashScreen` (`01 — Splash`) merender logo resmi + nama + subjudul stabil di tengah layar selama `1,5 detik` tanpa blokir tombol.
-3. **Empty (*Guest Prompt*):** 5 titik privat (`Favorit`, `Pesanan`, `Akun`, `Keranjang`, `Notifikasi`) merender `GuestPromptView` bersih, jelas, dan punya aksi keluar yang ramah.
-4. **Error / Offline:** `BerandaGuestScreen(isOffline: true)` merender banner peringatan lembut (`surfaceWarmPaper` / border `stateWarning`) bertuliskan `"Tidak ada koneksi internet"` dengan tombol `"Coba Lagi"` berwarna `brandSecondary` (`#067647`).
-5. **Focus / Disabled:** Input pencarian & tombol memiliki border/tap target minimal `48×48 dp` sesuai `AppTheme` (tanpa elemen terpotong pada `390×844`).
-
-### 4. *Visual Scope Lock* (Larangan Penambahan Sepihak)
-- **DILARANG** menampilkan blok biru `[PROTOTYPE-ONLY] Simulasi Flow Demo` milik kanvas Penpot ke dalam aplikasi Flutter.
-- **DILARANG** menambahkan tombol Dark Mode, badge promo palsu, emoji dekoratif di label tombol/tab, maupun form input email/password fungsional (milik `E1-S2`).
-- **DILARANG** menuliskan warna `Color(0xFF...)` secara langsung di dalam `screens/` atau `widgets/`.
-
-### 5. Prototype Manifest (`✅ VISUAL CONTRACT: PASS`)
-- **File & Page Penpot:** `toko bunga` (`3db45ae8-1dfd-81ce-8009-0723454480b9`) ➔ Page `v2 — Customer App`
-- **Token Diselaraskan:** `color.brand-secondary` & local color `brand-secondary` ➔ `#067647` (*Editorial Botani Halus*)
-- **Daftar Papan Acuan (`8` Board):** `01 — Splash (Loading)`, `07a — Etalase: Beranda (Guest)`, `07b — Etalase: Beranda (Banner Offline)`, `07c — Etalase: Favorit (Guest Prompt)`, `07d — Etalase: Pesanan (Guest Prompt)`, `07e — Etalase: Akun (Guest Prompt)`, `07f — Etalase: Keranjang (Guest Prompt)` (`f0a27750-c1b2-8002-8009-11f63b6013f7`), & `07g — Etalase: Notifikasi (Guest Prompt)` (`f0a27750-c1b2-8002-8009-11f63b981cb7`).
-- **Cakupan Interaksi (*Click Wiring*):** `14` kabel klik ikon Keranjang & Notifikasi pada `07a`–`07g` tersambung ke `07f` & `07g`, tombol `Masuk`/`Daftar Akun` terhubung dari template `07c`, `0 missing`.
-- **Pengecualian `[PROTOTYPE-ONLY]`:** Blok `[PROTOTYPE-ONLY] Simulasi Flow Demo` pada papan `01`, `07a`, `07b`, `07e` dikecualikan secara eksplisit dari implementasi Flutter.
+### B. Tabel Baru (`2026-12-09-000006_CreatePasswordResetOtpsTable.php`)
+- **`password_reset_otps`**:
+  - `id` (`INT(11) UNSIGNED PK AI`)
+  - `email` (`VARCHAR(120) NOT NULL UNIQUE`) — *1 OTP aktif per email; timpa baris lama saat kirim ulang*
+  - `otp_hash` (`VARCHAR(255) NOT NULL`) — *di-hash dengan `password_hash()`, dilarang simpan OTP plaintext*
+  - `expires_at` (`DATETIME NOT NULL`) — *`+10 menit` sejak diterbitkan*
+  - `created_at` (`DATETIME NOT NULL`) — *dasar perhitungan cooldown 60 detik*
 
 ---
 
-## 2. Peta Berkas Terdampak (*Blast Radius*)
+## 3. Kontrak REST API & Matriks Validasi/Role
 
-### Berkas Eksisting yang Dimodifikasi
-1. `.agents/rules/DESIGN.md` — Memperbarui Bagian 3 (Color Tokens) ke palet *Editorial Botani Halus* (`#000000`, `#067647`, `#20242A`, `#666666`, `#E5E5E5`, `#F5F8F5`, `#FAFAF8`) dan mencatat `[DDR-2026-12-09]`.
-2. `ROADMAP.md` & `docs/epics/e1-s1-fondasi-aplikasi.md` — Menautkan `(Issue #3)` pada sub-tiket `E1-S1b` (kotak centang tetap `- [ ]` sampai lulus `/review`).
-3. `mobile/lib/core/theme/app_colors.dart` — Sinkronisasi 12 token warna (*Editorial Botani Halus*).
-4. `mobile/lib/core/theme/app_theme.dart` — Penyelarasan `ColorScheme`, `BottomNavigationBarThemeData`, `AppBarTheme`, & tombol (`#000000` / `#067647`) tetap memakai `PlusJakartaSans` + `ThemeMode.light`.
-5. `mobile/lib/main.dart` — Mendaftarkan `ChangeNotifierProvider<NavigationProvider>`, mengarahkan `home` ke `SplashScreen`, dan menghapus `BootstrapPlaceholderScreen`.
-6. `mobile/test/widget_test.dart` — Diperbarui agar menguji alur nyata `TunasMekarJayaApp` (`ThemeMode.light`, `SplashScreen` ➔ `MainShellScreen`) menggantikan `BootstrapPlaceholderScreen`.
+Seluruh token login dibuat dengan `bin2hex(random_bytes(32))` (`64` karakter hex) dan berlaku **30 hari** (`+30 days`). Seluruh respons JSON wajib melewati `UserModel::sanitizeUser()` agar `password_hash` dan kode OTP mentah tidak pernah keluar.
 
-### Berkas Baru yang Dibuat
-1. **Aset Logo:** `mobile/assets/images/logo_tunas_mekar_jaya.png` *(disalin dari lampiran resmi user `logo_tunas_mekar_jaya.png`)*.
-2. **Provider:** `mobile/lib/providers/navigation_provider.dart`
-3. **Widget Reusable:** `mobile/lib/widgets/guest_prompt_view.dart`
-4. **Layar (`mobile/lib/screens/`):**
-   - `splash_screen.dart`
-   - `beranda_guest_screen.dart`
-   - `guest_prompt_screen.dart`
-   - `main_shell_screen.dart`
-5. **Automated Tests & Goldens (`mobile/test/`):**
-   - `mobile/test/shell_navigation_test.dart`
-   - `mobile/test/goldens/splash_screen.png`
-   - `mobile/test/goldens/beranda_guest.png`
-   - `mobile/test/goldens/guest_prompt.png`
-   *(Menghapus `mobile/test/goldens/bootstrap_light_theme.png` yang usang).*
-6. **Kanvas Penpot (saat `/prototype` bila plugin aktif):**
-   - Menyelaraskan token `color.brand-secondary` (`#067647`) serta menambahkan papan `07f — Etalase: Keranjang (Guest Prompt)` & `07g — Etalase: Notifikasi (Guest Prompt)` pada halaman `v2 — Customer App`.
+### 3.1 `POST /api/auth/register` *(Publik)*
+- **Validasi:** `nama` (`required|min_length[2]|max_length[100]`), `email` (`required|valid_email|max_length[120]|is_unique[users.email]`), `password` (`required|min_length[8]|max_length[72]`), `no_hp` (`permit_empty|max_length[20]`).
+- **Aturan Anti-Spoofing:** Server memaksa `role = 'customer'` dan `is_active = 1` (mengabaikan nilai `role`/`is_active` dari payload).
+- **Request:** `{ "nama": "Sari Kusuma", "email": "sari@contoh.id", "password": "password123" }`
+- **Response `201`:**
+  ```json
+  {
+    "success": true,
+    "message": "Pendaftaran berhasil.",
+    "data": {
+      "token": "<64-hex-token>",
+      "expires_at": "2027-01-08 23:00:00",
+      "user": { "id": 4, "nama": "Sari Kusuma", "email": "sari@contoh.id", "no_hp": null, "role": "customer", "is_active": 1 }
+    }
+  }
+  ```
+- **Response `422`:**
+  ```json
+  {
+    "success": false,
+    "message": "Periksa kembali data pendaftaran yang kamu isi.",
+    "errors": { "email": "Email sudah terdaftar." }
+  }
+  ```
 
-### Area yang Dilarang Disentuh (*Scope OUT*)
-- Seluruh folder `backend/` *(tuntas di `E1-S1a` Issue `#1`)*.
-- `mobile/lib/services/` & `mobile/lib/models/` *(mulai dipakai di `E1-S2` & `E2-S3`)*.
+### 3.2 `POST /api/auth/login` *(Publik)*
+- **Validasi:** `email` (`required|valid_email`), `password` (`required|string`).
+- **Aturan Keamanan:** Jika email tidak ditemukan atau `password_verify` gagal ➔ `401` (`"Email atau kata sandi tidak sesuai."`). Jika `is_active != 1` ➔ `403` (`"Akun Anda sedang dinonaktifkan. Hubungi pemilik toko."`).
+- **Request:** `{ "email": "owner@tunasmekarjaya.test", "password": "password123" }`
+- **Response `200`:** `{ "success": true, "message": "Berhasil masuk.", "data": { "token": "<64-hex-token>", "expires_at": "...", "user": { "id": 1, "nama": "...", "email": "...", "role": "owner", "is_active": 1 } } }`
+- **Response `401`:** `{ "success": false, "message": "Email atau kata sandi tidak sesuai.", "errors": {} }`
+
+### 3.3 `GET /api/auth/me` *(Filter: `auth`)*
+- **Response `200`:** `{ "success": true, "message": "Data pengguna aktif.", "data": { "user": { ... } } }`
+- **Response `401`:** `{ "success": false, "message": "Sesi tidak valid atau telah berakhir. Silakan masuk kembali.", "errors": {} }`
+
+### 3.4 `POST /api/auth/logout` *(Filter: `auth`)*
+- **Perilaku:** Menghapus baris `token` pemanggil saat ini dari `user_tokens`.
+- **Response `200`:** `{ "success": true, "message": "Berhasil keluar dari sesi.", "data": null }`
+
+### 3.5 `POST /api/auth/forgot-password` *(Publik)*
+- **Validasi:** `email` (`required|valid_email`).
+- **Perilaku:** Jika email tidak ada di `users` atau `is_active != 1` ➔ langsung kembalikan `200` pesan netral (tanpa kirim email / simpan OTP). Jika ada, cek baris di `password_reset_otps`: bila `created_at` `< 60 detik` lalu ➔ `429` (`"Tunggu sebentar sebelum mengirim ulang kode OTP."`). Jika lolos, generate 6 digit (`random_int(0, 999999)` zero-padded), simpan hash OTP + `expires_at` (`+10 menit`), kirim via `OtpMailer`, dan kembalikan `200`.
+- **Response `200`:** `{ "success": true, "message": "Jika email terdaftar, kode OTP 6 digit telah dikirim.", "data": null }`
+
+### 3.6 `POST /api/auth/reset-password` *(Publik)*
+- **Validasi:** `email` (`required|valid_email`), `otp` (`required|exact_length[6]|numeric`), `password` (`required|min_length[8]|max_length[72]`).
+- **Perilaku:** Cek OTP di `password_reset_otps` untuk `email`; bila tidak ada, kedaluwarsa (`expires_at < now`), atau `password_verify($otp, $row['otp_hash'])` gagal ➔ `422` (`"Kode OTP tidak valid atau sudah kedaluwarsa."`). Jika cocok: update `users.password_hash`, hapus baris OTP, dan hapus **seluruh** baris `user_tokens` milik `user_id` tersebut.
+- **Response `200`:** `{ "success": true, "message": "Kata sandi berhasil diatur ulang. Silakan masuk kembali.", "data": null }`
+
+### 3.7 `POST /api/auth/change-password` *(Filter: `auth`)*
+- **Validasi:** `current_password` (`required|string`), `new_password` (`required|min_length[8]|max_length[72]`).
+- **Perilaku:** Verifikasi `current_password` dengan `password_hash` user aktif (`422` jika salah). Update `password_hash`, lalu hapus **seluruh token lain** di `user_tokens` milik `user_id` kecuali token pemanggil saat ini (`token != AuthContext::token()`).
+- **Response `200`:** `{ "success": true, "message": "Kata sandi diperbarui. Sesi di perangkat lain telah dikeluarkan.", "data": null }`
+
+### 3.8 Rute Verifikasi RBAC Awal (`RULE-11`)
+- **`GET /api/admin/access-check/operational`** *(Filter: `auth`, `role:staff,owner`)* $\rightarrow$ `200` untuk `staff` & `owner`; `403` untuk `customer`; `401` untuk `Guest`.
+- **`GET /api/admin/access-check/owner`** *(Filter: `auth`, `role:owner`)* $\rightarrow$ `200` untuk `owner`; `403` untuk `staff` & `customer`; `401` untuk `Guest`.
 
 ---
 
-## 3. Rencana Eksekusi *Bottom-Up* (Langkah Demi Langkah)
+## 4. Peta Berkas Terdampak (*Blast Radius*) & Urutan *Bottom-Up*
 
-### Langkah 0 — Persiapan Branch & Penautan Issue `#3`
-- Pastikan bekerja pada branch isolasi `feature/issue-3-splash-shell-4-tab-penpot` yang berangkat dari `main` terbaru (pasca-merge PR `#2`).
-- Tautkan `(Issue #3)` pada `E1-S1b` di `ROADMAP.md` & `docs/epics/e1-s1-fondasi-aplikasi.md`.
+### A. Berkas Eksisting yang Dimodifikasi
+1. `backend/app/Models/UserTokenModel.php` — Tambah helper bersih: `findActiveToken(string $token)`, `deleteByToken(string $token)`, `deleteAllForUser(int $userId)`, `deleteOtherTokensForUser(int $userId, string $currentToken)`.
+2. `backend/app/Config/Cors.php` — Isi konfigurasi `$default` (`allowedOrigins: ['*']`, `allowedHeaders: ['Content-Type', 'Authorization']`, `allowedMethods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS']`).
+3. `backend/app/Config/Filters.php` — Daftarkan alias `'auth' => AuthFilter::class`, `'role' => RoleFilter::class`, dan aktifkan `'cors' => ['before' => ['api/*']]`.
+4. `backend/app/Config/Routes.php` — Daftarkan grup `/api/auth/*` dan `/api/admin/access-check/*` beserta filter `'auth'` & `'role:...'`.
+5. `backend/env` — Tambahkan komentar contoh variabel `email.*` SMTP (tanpa kredensial asli).
 
-### Langkah 1 — Prototipe Penpot (`/prototype` — *Kondisional Jika Tab Penpot Tersambung*)
-- Jika plugin Penpot MCP tersambung di browser, perbarui token `color.brand-secondary` menjadi `#067647` dan tambahkan papan `07f — Etalase: Keranjang (Guest Prompt)` & `07g — Etalase: Notifikasi (Guest Prompt)` di `v2 — Customer App`.
+### B. Berkas Baru yang Dibuat (Urutan Implementasi *Bottom-Up*)
+1. **Lapisan Database & Model:**
+   - `backend/app/Database/Migrations/2026-12-09-000006_CreatePasswordResetOtpsTable.php`
+   - `backend/app/Models/PasswordResetOtpModel.php`
+2. **Lapisan Context, Library Tipis, & Filter:**
+   - `backend/app/Libraries/AuthContext.php`
+   - `backend/app/Libraries/OtpMailer.php`
+   - `backend/app/Filters/AuthFilter.php`
+   - `backend/app/Filters/RoleFilter.php`
+3. **Lapisan Controller API:**
+   - `backend/app/Controllers/Api/BaseApiController.php`
+   - `backend/app/Controllers/Api/AuthController.php`
+   - `backend/app/Controllers/Api/AdminAccessCheckController.php`
+4. **Lapisan Pengujian (`PHPUnit`):**
+   - `backend/tests/_support/MockEmail.php` *(stub `CodeIgniter\Email\Email` ringan untuk `Services::injectMock`)*
+   - `backend/tests/feature/AuthApiTest.php`
+   - `backend/tests/feature/RoleFilterTest.php`
 
-### Langkah 2 — Konstitusi Desain, Token Tema, & Aset Logo
-- Perbarui `.agents/rules/DESIGN.md` (palet *Editorial Botani Halus* + entri `[DDR-2026-12-09]`).
-- Salin berkas logo resmi user ke `mobile/assets/images/logo_tunas_mekar_jaya.png`.
-- Perbarui `mobile/lib/core/theme/app_colors.dart` & `mobile/lib/core/theme/app_theme.dart` (tambahkan `surfaceWarmPaper`, `brandSecondary: #067647`, `brandPrimary: #000000`, serta tema `BottomNavigationBarThemeData` yang bersih).
+---
 
-### Langkah 3 — State Navigasi & Komponen *Guest Prompt*
-- Buat `mobile/lib/providers/navigation_provider.dart` (`ChangeNotifier` sederhana: `int _currentIndex = 0`, `setIndex(int index)` dengan guard batas `0..3`).
-- Buat `mobile/lib/widgets/guest_prompt_view.dart` (reusable untuk 5 titik *Guest Prompt*: ikon dalam wadah `surfaceSoft`, judul, deskripsi, tombol utama `"Masuk"`, tombol outlined `"Daftar Akun"`, tap target `>= 48 dp`).
+## 5. Sisi Gelap & Biaya Laten (*Trade-Offs*)
+- **`AuthContext` Statis di Memori:** Memangkas query DB menjadi 1× per request, namun mengharuskan pembersihan `AuthContext::clear()` di awal `AuthFilter::before()` serta `tearDown()` tes agar state tes berantai tidak saling bocor.
+- **`password_reset_otps` `UNIQUE(email)`:** Menjaga tabel tetap ringkas dan mencegah OTP lama terpakai setelah OTP baru terbit, dengan konsekuensi hanya 1 jejak permintaan OTP terakhir per email yang tersimpan.
+- **Ketergantungan Layanan SMTP Eksternal:** Pada lingkungan lokal/demo nyata, `forgot-password` bergantung pada konfigurasi SMTP di `backend/.env`; jika SMTP tidak diisi atau jaringan memblokir port SMTP, pengiriman email nyata gagal (diatasi dengan `MockEmail` di PHPUnit dan pencatatan error server yang rapi tanpa membocorkan status email ke pemanggil).
 
-### Langkah 4 — 4 Layar Inti & Integrasi `main.dart`
-- Buat `mobile/lib/screens/splash_screen.dart` (`StatefulWidget`, `Timer`, `cancel()` di `dispose()`, cek `mounted`, render `Image.asset('assets/images/logo_tunas_mekar_jaya.png')`, judul, subjudul).
-- Buat `mobile/lib/screens/beranda_guest_screen.dart` (banner Offline `07b`, kolom cari, 2 kartu preview *Katalog Pilihan* `07a` dengan `AppTheme.tabular()`).
-- Buat `mobile/lib/screens/guest_prompt_screen.dart` (`Scaffold` + `AppBar` untuk rute push Keranjang `07f` & Notifikasi `07g`).
-- Buat `mobile/lib/screens/main_shell_screen.dart` (`AppBar` dinamis + tombol Keranjang & Notifikasi + `IndexedStack` 4 slot + `BottomNavigationBar` 4 tab).
-- Perbarui `mobile/lib/main.dart` memakai `ChangeNotifierProvider<NavigationProvider>` dan `home: const SplashScreen()`.
+---
 
-### Langkah 5 — Widget Tests, 3 *Flutter Golden Tests*, & Verifikasi
-- Tulis/perbarui `mobile/test/widget_test.dart` dan `mobile/test/shell_navigation_test.dart` mencakup:
-  1. Verifikasi `ThemeMode.light` & transisi otomatis `SplashScreen` (1,5 detik) ➔ `MainShellScreen` tanpa pending timer.
-  2. Verifikasi perpindahan 4 tab (`Beranda | Favorit | Pesanan | Akun`) via `IndexedStack` & `NavigationProvider`.
-  3. Verifikasi klik ikon Keranjang & Notifikasi di App Bar membuka `GuestPromptScreen`, serta klik `"Masuk"`/`"Daftar Akun"` memunculkan `SnackBar` sopan.
-  4. Verifikasi banner Offline (`07b`) & tombol `"Coba Lagi"` pada `BerandaGuestScreen`.
-  5. Generasi & verifikasi **3 Golden Tests (`390×844`)**: `splash_screen.png`, `beranda_guest.png`, dan `guest_prompt.png` (hapus `bootstrap_light_theme.png`).
-- Jalankan `flutter analyze` (`No issues found!`) dan `flutter test` (`All tests passed!`).
+## 6. 🎓 Pedagogy Plan Review (3-Sumbu CS50): 🟢 SIAP LANJUT
+- **`[praise]` 🎉 Struktur Datar & Konsisten dengan `E1-S1a`:** Seluruh alur berjalan linear `Routes -> AuthFilter/RoleFilter -> Controller -> Model` tanpa `Interface`/`Trait`/`Factory` berlapis dan memakai kembali `UserModel::sanitizeUser()`.
+- **Sumbu 1 — *Correctness*:** Menangani input kosong/`422`, akun nonaktif `403`, token kedaluwarsa/`401`, anti-spoofing `role = 'customer'`, anti-enumerasi `forgot-password`, dan pembersihan token saat reset/ubah sandi.
+- **Sumbu 2 — *Design & Simplicity*:** `BaseApiController` dan `AuthContext` menghilangkan duplikasi format JSON dan query DB berulang dengan abstraksi minimal (1 lapis saja).
+- **Sumbu 3 — *Style & Readability*:** Tiap endpoint di `AuthController` pendek ($\le 40$ baris per metode dengan helper kecil & konstanta `TOKEN_TTL_DAYS = 30`, `OTP_TTL_MINUTES = 10`, `OTP_COOLDOWN_SECONDS = 60`), sehingga mudah dijelaskan dalam $\le 2$ menit.

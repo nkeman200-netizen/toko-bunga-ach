@@ -67,3 +67,16 @@
 #--------------------------------------------------------------------
 
 # logger.threshold = 4
+
+#--------------------------------------------------------------------
+# EMAIL / SMTP (OTP Reset Kata Sandi - isi kredensial asli hanya di .env lokal)
+#--------------------------------------------------------------------
+
+# email.fromEmail = no-reply@tunasmekarjaya.local
+# email.fromName = "Tunas Mekar Jaya"
+# email.protocol = smtp
+# email.SMTPHost = sandbox.smtp.mailtrap.io
+# email.SMTPUser =
+# email.SMTPPass =
+# email.SMTPPort = 2525
+# email.SMTPCrypto = tls
