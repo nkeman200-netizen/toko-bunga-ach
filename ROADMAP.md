@@ -20,9 +20,9 @@
 
 > 🛡️ Mulai Epik 1–3, setiap item WAJIB masuk lewat `/feature-spec` (tautkan `(Issue #X)`) dan hanya dicentang `- [x]` setelah lulus `/review`.
 
-- [ ] **E1-S1** *(Blocking Prerequisite)* **[Covers: FR-1, RULE-1, RULE-15]** — Skema database inti MySQL + seeder awal (akun `Owner`, `Staff`, `Customer` serta kategori & produk contoh), Splash Screen otomatis 1–2 detik, serta kerangka navigasi 4 tab bawah (`Beranda | Favorit | Pesanan | Akun`) dan App Bar Keranjang/Notifikasi. — *(Prasasti: [`docs/epics/e1-s1-fondasi-aplikasi.md`](./docs/epics/e1-s1-fondasi-aplikasi.md))*
+- [x] **E1-S1** *(Blocking Prerequisite)* **[Covers: FR-1, RULE-1, RULE-15]** — Skema database inti MySQL + seeder awal (akun `Owner`, `Staff`, `Customer` serta kategori & produk contoh), Splash Screen otomatis 1–2 detik, serta kerangka navigasi 4 tab bawah (`Beranda | Favorit | Pesanan | Akun`) dan App Bar Keranjang/Notifikasi. — *(Prasasti: [`docs/epics/e1-s1-fondasi-aplikasi.md`](./docs/epics/e1-s1-fondasi-aplikasi.md))*
   - [x] **E1-S1a** Skema database inti MySQL (5 tabel fondasi), 5 Model CI4 dasar, & seeder awal (`Owner`, `Staff`, `Customer`, kategori, & produk contoh) (Issue #1)
-  - [ ] **E1-S1b** Penyelarasan token desain Penpot (`DESIGN.md` + DDR), logo resmi, Splash Screen 1–2 detik, serta kerangka navigasi 4 tab bawah + App Bar Keranjang/Notifikasi *(Backlog)*
+  - [x] **E1-S1b** Penyelarasan token desain Penpot (`DESIGN.md` + DDR), logo resmi, Splash Screen 1–2 detik, serta kerangka navigasi 4 tab bawah + App Bar Keranjang/Notifikasi (Issue #3)
 - [ ] **E1-S2** *(Depends: E1-S1)* **[Covers: FR-2, FR-3, FR-4, RULE-10, RULE-11]** — Autentikasi Token Acak DB (`user_tokens`), Registrasi/Login/Reset & Ubah Kata Sandi/Logout, batas akses `Guest`, serta pemisahan otomatis Etalase Pembeli vs Mode Admin Adaptif (`Staff`/`Owner`) yang dijaga `AuthFilter` dan `RoleFilter` CI4.
 - [ ] **E1-S3** `[P]` *(Depends: E1-S2)* **[Covers: FR-5, FR-7, RULE-9]** — Profil Biodata `Customer` & Halaman Bantuan (daftar FAQ + tombol *deep link* WhatsApp Toko).
 - **🏁 Checkpoint Demo Epik 1:** Tim dapat mendemokan login 3 peran (`Customer`, `Staff`, `Owner`) yang otomatis membuka tampilan masing-masing, `Guest` dapat masuk ke cangkang Beranda tanpa hambatan, Logout langsung menghapus token di DB, serta halaman Profil & Bantuan (FAQ + WA) berfungsi penuh.

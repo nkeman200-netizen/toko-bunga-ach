@@ -19,11 +19,11 @@ description: "Load whenever designing UI layouts, styling CSS/Tailwind/Flutter t
 - **The Tabular Data Rule:** Seluruh angka harga (`Rp`), jumlah stok, *countdown timer* 1 jam, dan ringkasan ongkir wajib memakai `FontFeature.tabularFigures()` agar kolom angka tidak bergoyang saat kuantitas berubah.
 - **The Zero AI-Slop Rule (`RULE-15`):** Dilarang menambahkan badge promo palsu, emoji dekoratif di label tombol/kartu, atau catatan kaki hiasan yang tidak membawa fungsi transaksi atau informasi biologis nyata.
 
-## 3. Color Tokens & Peran Semantik (Mode Tunggal: `Light-Only`)
+## 3. Color Tokens & Peran Semantik (Mode Tunggal: `Light-Only` — *Editorial Botani Halus*)
 * **Mode Tema:** Dikunci tunggal **`ThemeMode.light`** (tanpa Dark Mode pada v1 sesuai `PRD.md`).
-* **Canvas & Surface:** `canvasPrimary` (Putih bersih `#FFFFFF`), `surfaceSoft` (Hijau/abu botani sangat lembut `#F5F8F5` untuk kartu info & ringkasan biaya), `borderSubtle` (`#E2E8E4`).
-* **Ink (Teks):** `inkPrimary` (`#1A241E`), `inkMuted` (`#5F6F65`).
-* **Brand & State:** `brandPrimary` (Hijau Botani Utama `#2E7D32` / disesuaikan persis logo UTS saat kalibrasi Epik 0), `brandSoft` (`#E8F5E9`), `stateSuccess` (`#2E7D32`), `stateWarning` (`#ED6C02`), `stateDanger` (`#C62828`).
+* **Canvas & Surface:** `canvasPrimary` (Putih bersih `#FFFFFF`), `surfaceSoft` / *botanical tint* (`#F5F8F5` untuk kartu info, ikon container lembut, & ringkasan biaya), `surfaceWarmPaper` (`#FAFAF8` untuk permukaan sekunder hangat & banner info), `borderSubtle` (`#E5E5E5`).
+* **Ink (Teks):** `inkPrimary` (`#20242A`), `inkMuted` (`#666666`).
+* **Brand & State:** `brandPrimary` (`#000000` — hitam editorial untuk tombol CTA utama & indikator tab aktif agar warna hijau daun foto tanaman menjadi pusat visual), `brandSecondary` (`#067647` — hijau botani gelap untuk tautan sekunder, ikon penekanan, & aksen organik), `brandSoft` (`#E8F5E9`), `stateSuccess` (`#067647`), `stateWarning` (`#B54708`), `stateDanger` (`#B42318`).
 
 ## 4. Typography Hierarchy & Scale
 * **Pasangan Font (Bundled Statis `.ttf` di `mobile/assets/fonts/` untuk anti-drift Golden Tests):** Heading menggunakan `Plus Jakarta Sans` (SemiBold/Bold), Body & label menggunakan `Plus Jakarta Sans` (Regular/Medium), dan angka harga/timer menggunakan `tabularFigures`.
@@ -56,5 +56,10 @@ Dokumen ini dikalibrasi tuntas pada **Epik 0 (Pra-Sprint Bootstrap)**. Jika di t
 ```
 
 <!-- DDR_LOG_START -->
+### [DDR-2026-12-09]: Penyelarasan Palet *Editorial Botani Halus* & Konsistensi Font `PlusJakartaSans`
+- **Status:** Disahkan
+- **Alasan Perubahan:** Pada sesi `/design-review #3` (`E1-S1b`), dilakukan rekonsiliasi terhadap file Penpot `toko bunga` (`v2 — Customer App`) dan logo garis hitam-putih `logo_tunas_mekar_jaya.png`. CTA hitam (`#000000`) dipilih untuk menjaga efek galeri agar warna hijau daun di foto produk tidak bertabrakan dengan warna UI, sementara aksen biru korporat Penpot (`#19499F`) diganti ke hijau botani gelap (`#067647`) agar seluruh antarmuka satu suhu warna alam florikultura.
+- **Keputusan Token / Aturan Baru:** `brandPrimary = #000000`, `brandSecondary = #067647`, `inkPrimary = #20242A`, `inkMuted = #666666`, `borderSubtle = #E5E5E5`, `surfaceSoft = #F5F8F5`, `surfaceWarmPaper = #FAFAF8`, `stateSuccess = #067647`, `stateWarning = #B54708`, `stateDanger = #B42318`. Tipografi tetap mengunci bundel `.ttf` statis `PlusJakartaSans` (karakter lebih hangat/butik & anti-*font-drift* Golden Tests).
+- **Komponen Terdampak:** `.agents/rules/DESIGN.md`, `mobile/lib/core/theme/app_colors.dart`, `mobile/lib/core/theme/app_theme.dart`, token Penpot `DESIGN.md` (`color.brand-secondary`), serta seluruh layar Epik 1–3.
 <!-- Catatan: Entri DDR baru ditambahkan tepat di bawah baris ini dan dilindungi otomatis saat /forge-update. -->
 <!-- DDR_LOG_END -->
