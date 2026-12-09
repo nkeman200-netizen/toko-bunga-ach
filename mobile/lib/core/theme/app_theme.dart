@@ -28,7 +28,9 @@ class AppTheme {
     const colorScheme = ColorScheme.light(
       primary: AppColors.brandPrimary,
       onPrimary: AppColors.canvasPrimary,
-      primaryContainer: AppColors.brandSoft,
+      secondary: AppColors.brandSecondary,
+      onSecondary: AppColors.canvasPrimary,
+      primaryContainer: AppColors.surfaceSoft,
       onPrimaryContainer: AppColors.inkPrimary,
       surface: AppColors.canvasPrimary,
       onSurface: AppColors.inkPrimary,
@@ -76,12 +78,41 @@ class AppTheme {
       colorScheme: colorScheme,
       scaffoldBackgroundColor: AppColors.canvasPrimary,
       textTheme: baseTextTheme,
+      dividerTheme: const DividerThemeData(
+        color: AppColors.borderSubtle,
+        thickness: 1,
+        space: 1,
+      ),
       appBarTheme: const AppBarTheme(
         backgroundColor: AppColors.canvasPrimary,
         foregroundColor: AppColors.inkPrimary,
         elevation: 0,
         scrolledUnderElevation: 0,
         centerTitle: false,
+        titleTextStyle: TextStyle(
+          fontFamily: fontFamily,
+          fontSize: 20,
+          height: 1.3,
+          fontWeight: FontWeight.w700,
+          color: AppColors.inkPrimary,
+        ),
+      ),
+      bottomNavigationBarTheme: const BottomNavigationBarThemeData(
+        backgroundColor: AppColors.canvasPrimary,
+        selectedItemColor: AppColors.brandPrimary,
+        unselectedItemColor: AppColors.inkMuted,
+        type: BottomNavigationBarType.fixed,
+        elevation: 0,
+        selectedLabelStyle: TextStyle(
+          fontFamily: fontFamily,
+          fontSize: 12,
+          fontWeight: FontWeight.w600,
+        ),
+        unselectedLabelStyle: TextStyle(
+          fontFamily: fontFamily,
+          fontSize: 12,
+          fontWeight: FontWeight.w500,
+        ),
       ),
       cardTheme: CardThemeData(
         color: AppColors.canvasPrimary,
@@ -98,6 +129,11 @@ class AppTheme {
           foregroundColor: AppColors.canvasPrimary,
           minimumSize: minTapTarget,
           elevation: 0,
+          textStyle: const TextStyle(
+            fontFamily: fontFamily,
+            fontSize: 14,
+            fontWeight: FontWeight.w600,
+          ),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(radiusControl),
           ),
@@ -107,9 +143,25 @@ class AppTheme {
         style: OutlinedButton.styleFrom(
           foregroundColor: AppColors.brandPrimary,
           minimumSize: minTapTarget,
-          side: const BorderSide(color: AppColors.brandPrimary, width: 1),
+          side: const BorderSide(color: AppColors.brandPrimary, width: 1.2),
+          textStyle: const TextStyle(
+            fontFamily: fontFamily,
+            fontSize: 14,
+            fontWeight: FontWeight.w600,
+          ),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(radiusControl),
+          ),
+        ),
+      ),
+      textButtonTheme: TextButtonThemeData(
+        style: TextButton.styleFrom(
+          foregroundColor: AppColors.brandSecondary,
+          minimumSize: minTapTarget,
+          textStyle: const TextStyle(
+            fontFamily: fontFamily,
+            fontSize: 14,
+            fontWeight: FontWeight.w600,
           ),
         ),
       ),
@@ -127,7 +179,7 @@ class AppTheme {
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(radiusControl),
-          borderSide: const BorderSide(color: AppColors.brandPrimary, width: 1.5),
+          borderSide: const BorderSide(color: AppColors.brandSecondary, width: 1.5),
         ),
         errorBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(radiusControl),

@@ -6,22 +6,27 @@ import 'package:tunas_mekar_jaya/core/theme/app_theme.dart';
 import 'package:tunas_mekar_jaya/main.dart';
 
 void main() {
-  testWidgets('App menggunakan Light-Only dan merender kerangka Epik 0', (tester) async {
+  testWidgets('App mengunci Light-Only, memakai token Editorial Botani Halus, dan transisi Splash ke Beranda', (tester) async {
     await tester.binding.setSurfaceSize(const Size(390, 844));
     addTearDown(() => tester.binding.setSurfaceSize(null));
 
     await tester.pumpWidget(const TunasMekarJayaApp());
-    await tester.pumpAndSettle();
 
     final materialApp = tester.widget<MaterialApp>(find.byType(MaterialApp));
     expect(materialApp.themeMode, ThemeMode.light);
     expect(materialApp.theme?.scaffoldBackgroundColor, AppColors.canvasPrimary);
+    expect(AppColors.brandPrimary, const Color(0xFF000000));
+    expect(AppColors.brandSecondary, const Color(0xFF067647));
     expect(AppTheme.tabular(const TextStyle()).fontFeatures, isNotEmpty);
-    expect(find.text('Tunas Mekar Jaya'), findsWidgets);
 
-    await expectLater(
-      find.byType(TunasMekarJayaApp),
-      matchesGoldenFile('goldens/bootstrap_light_theme.png'),
-    );
+    // Fase Splash tampil terlebih dahulu
+    expect(find.text('Tunas Mekar Jaya'), findsOneWidget);
+
+    // Setelah 1,5 detik otomatis berpindah ke Beranda tanpa tombol penghambat
+    await tester.pump(const Duration(milliseconds: 1500));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Beranda'), findsWidgets);
+    expect(find.text('Katalog Pilihan'), findsOneWidget);
   });
 }

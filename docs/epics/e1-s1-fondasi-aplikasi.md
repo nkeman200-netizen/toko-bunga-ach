@@ -1,7 +1,7 @@
 ---
 epic_name: "E1-S1 Fondasi Aplikasi, Skema DB Inti, & Kerangka Navigasi"
 created_at: "2026-12-09"
-status: "IN_PROGRESS"
+status: "COMPLETED"
 milestone: "Epik 1: Fondasi Aplikasi, Auth Token DB, & Kerangka Navigasi"
 ---
 
@@ -19,9 +19,9 @@ milestone: "Epik 1: Fondasi Aplikasi, Auth Token DB, & Kerangka Navigasi"
 
 ## 3. Master Checklist Pelaksanaan
 - [x] **Fase 1 (`E1-S1a`):** Skema Database Inti MySQL (5 Tabel Fondasi), 5 Model CI4 Dasar, & Seeder Awal (Target Modul: `backend/app/Database/Migrations/`, `backend/app/Models/`, `backend/app/Database/Seeds/`, `backend/tests/database/`) — Status: Selesai (Issue #1 — `nkeman200-netizen/toko-bunga-ach#1`)
-- [ ] **Fase 2 (`E1-S1b`):** Penyelarasan Token Penpot (`DESIGN.md` + DDR), Logo `logo_tunas_mekar_jaya.png`, Splash Screen 1,5 detik, Shell 4 Tab + App Bar Keranjang/Notifikasi, & Golden Tests (Target Modul: `.agents/rules/DESIGN.md`, `mobile/lib/`, `mobile/assets/images/`, `mobile/test/`) — Status: Backlog
+- [x] **Fase 2 (`E1-S1b`):** Penyelarasan Token Penpot (`DESIGN.md` + DDR), Logo `logo_tunas_mekar_jaya.png`, Splash Screen 1,5 detik, Shell 4 Tab + App Bar Keranjang/Notifikasi, & Golden Tests (Target Modul: `.agents/rules/DESIGN.md`, `mobile/lib/`, `mobile/assets/images/`, `mobile/test/`) — Status: Selesai (Issue #3 — `nkeman200-netizen/toko-bunga-ach#3`)
 
 ## 4. Log Perjalanan, Utang Teknis, & Keputusan Penting
 - **2026-12-09:** `E1-S1` dipecah (*Split-Story*) menjadi `E1-S1a` (Backend DB & Seeder — Issue #1 di `nkeman200-netizen/toko-bunga-ach`) dan `E1-S1b` (Mobile Shell & Penyelarasan Token Penpot).
 - **2026-12-09 (Audit `E0-01` / Handoff Prasyarat Eksekusi `E1-S1a`):** Sebelum `/execute` di `E1-S1a`, developer wajib menyalin/mengubah nama `backend/env` menjadi `backend/.env` dan membuat database `db_tmj_ac` di MySQL lokal (`CREATE DATABASE db_tmj_ac;`) agar terpisah bersih dari database lama `tunas_mekar_jaya`.
-- **2026-12-09 (Handoff Fase 1 `E1-S1a` Selesai ➔ Persiapan `E1-S1b`):** 5 tabel inti (`users`, `user_tokens`, `categories`, `products`, `store_settings`), 5 Model CI4 (`$returnType = 'array'`), dan `InitialDataSeeder` telah selesai terverifikasi (`PHPUnit` 11/11 lulus di MySQL `db_tmj_ac_test`, `db_tmj_ac` termigrasi & terisi seeder). Catatan untuk anggota tim & sesi berikutnya: pastikan server MySQL lokal aktif dan database `db_tmj_ac_test` tersedia untuk `composer test`, serta `E1-S1b` siap diambil lewat `/feature-spec E1-S1b` untuk menyelaraskan token warna Penpot (`#000000` / `#19499F` + DDR) dan memasang `logo_tunas_mekar_jaya.png` + 4 tab shell Flutter.
+- **2026-12-09 (Penutupan Epik `E1-S1` — Fase 2 `E1-S1b` Selesai, Issue `#3`):** Token warna *Editorial Botani Halus* (`#000000` + `#067647`) disahkan via `[DDR-2026-12-09]` di `.agents/rules/DESIGN.md`, token & 2 papan Penpot (`07f` Keranjang & `07g` Notifikasi) tersinkronisasi, `SplashScreen` 1,5 detik berlogo resmi + `MainShellScreen` (`IndexedStack` 4 tab) + `GuestPromptView` reusable terimplementasi dan lulus `flutter analyze` (0 isu), `flutter test` (`7/7`, termasuk 3 Golden PNG `390×844` ber-ikon Material tajam), serta `flutter build bundle`. Seluruh 2 fase `E1-S1` tuntas (`COMPLETED`); siap berlanjut ke `E1-S2` (Autentikasi Token DB & Pemisahan Mode Admin).
