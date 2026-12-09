@@ -1,0 +1,13 @@
+# FORGE: Lindungi kredensial lokal MCP (PAT, DB password, API key) dari commit Git
+.agents/mcp_config.json
+
+# Environment & Secrets
+.env
+.env.local
+*.key
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
