@@ -1,10 +1,13 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:tunas_mekar_jaya/core/theme/app_theme.dart';
+import 'package:tunas_mekar_jaya/providers/auth_provider.dart';
 import 'package:tunas_mekar_jaya/providers/navigation_provider.dart';
 import 'package:tunas_mekar_jaya/screens/beranda_guest_screen.dart';
+import 'package:tunas_mekar_jaya/screens/login_screen.dart';
 import 'package:tunas_mekar_jaya/screens/main_shell_screen.dart';
 import 'package:tunas_mekar_jaya/screens/splash_screen.dart';
 import 'package:tunas_mekar_jaya/widgets/guest_prompt_view.dart';
@@ -12,9 +15,16 @@ import 'package:tunas_mekar_jaya/widgets/guest_prompt_view.dart';
 void main() {
   const testViewport = Size(390, 844);
 
+  setUp(() {
+    SharedPreferences.setMockInitialValues({});
+  });
+
   Widget wrapWithApp(Widget child) {
-    return ChangeNotifierProvider(
-      create: (_) => NavigationProvider(),
+    return MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create: (_) => NavigationProvider()),
+        ChangeNotifierProvider(create: (_) => AuthProvider()),
+      ],
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
         theme: AppTheme.light,
@@ -60,10 +70,13 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Masuk ke Tunas Mekar Jaya'), findsOneWidget);
 
-    // Tombol Masuk memberi umpan balik sopan
+    // Tombol Masuk mengarahkan ke LoginScreen
     await tester.tap(find.widgetWithText(ElevatedButton, 'Masuk').last);
-    await tester.pump();
-    expect(find.byType(SnackBar), findsOneWidget);
+    await tester.pumpAndSettle();
+    expect(find.byType(LoginScreen), findsOneWidget);
+
+    await tester.pageBack();
+    await tester.pumpAndSettle();
 
     // Ikon Keranjang di App Bar membuka layar Guest Prompt Keranjang
     await tester.tap(find.byTooltip('Keranjang'));
