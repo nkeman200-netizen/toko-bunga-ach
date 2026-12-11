@@ -11,3 +11,6 @@
 Thumbs.db
 .vscode/
 .idea/
+
+# FORGE scratchpad (/plan memakai arsip resmi di docs/specs/)
+implementation_plan.md
