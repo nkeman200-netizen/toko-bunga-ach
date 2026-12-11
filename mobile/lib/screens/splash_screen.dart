@@ -1,11 +1,14 @@
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 
 import '../core/theme/app_colors.dart';
+import '../providers/auth_provider.dart';
+import 'admin_home_screen.dart';
 import 'main_shell_screen.dart';
 
-/// Layar pembuka otomatis 1,5 detik (`FR-1`, `DEC-9`) langsung ke Beranda sebagai Guest.
+/// Layar pembuka otomatis 1,5 detik (`FR-1`, `DEC-9`) dengan pemulihan sesi token.
 class SplashScreen extends StatefulWidget {
   const SplashScreen({
     super.key,
@@ -22,24 +25,44 @@ class SplashScreen extends StatefulWidget {
 
 class _SplashScreenState extends State<SplashScreen> {
   Timer? _timer;
+  bool _timerDone = false;
+  bool _restoreDone = false;
 
   @override
   void initState() {
     super.initState();
 
     if (widget.autoNavigate) {
-      _timer = Timer(widget.duration, _goToMainShell);
+      _timer = Timer(widget.duration, () {
+        _timerDone = true;
+        _tryNavigate();
+      });
+      Future<void>.microtask(_restoreSession);
     }
   }
 
-  void _goToMainShell() {
-    if (!mounted) {
+  Future<void> _restoreSession() async {
+    try {
+      await context.read<AuthProvider>().restoreSession();
+    } finally {
+      _restoreDone = true;
+      _tryNavigate();
+    }
+  }
+
+  void _tryNavigate() {
+    if (!mounted || !_timerDone || !_restoreDone) {
       return;
     }
 
+    final auth = context.read<AuthProvider>();
+    final Widget target = auth.isAdmin
+        ? const AdminHomeScreen()
+        : const MainShellScreen();
+
     Navigator.of(context).pushReplacement(
       MaterialPageRoute<void>(
-        builder: (_) => const MainShellScreen(),
+        builder: (_) => target,
       ),
     );
   }
