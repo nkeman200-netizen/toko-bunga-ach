@@ -57,11 +57,10 @@ Jalankan langkah ini **1 kali saja** saat baru pertama kali meng-clone proyek (p
      copy .env.example .env
      ```
    - Buka `backend/.env`, aktifkan dan sesuaikan `CI_ENVIRONMENT = development` serta `database.default.*` (`localhost`, `tunas_mekar_jaya`, user/password MySQL lokal).
-   - Migrasi & isi data awal, lalu uji PHPUnit:
+   - Migrasi & isi data awal, lalu jalankan server lokal:
      ```powershell
      php spark migrate
      php spark db:seed InitialDataSeeder
-     composer test
      php spark serve --port 8080
      ```
 4. **Siapkan Mobile Flutter (`mobile/`):**
@@ -69,7 +68,7 @@ Jalankan langkah ini **1 kali saja** saat baru pertama kali meng-clone proyek (p
    cd mobile
    flutter pub get
    flutter analyze
-   flutter test
+   flutter build bundle
    ```
 5. **Pengenalan Codebase 1× di Awal (`/explore`):**
    - Buka chat AI di folder proyek, ketik **`/explore`** supaya AI memandu kalian memahami struktur 4 lapisan proyek (`PRD.md`, `ROADMAP.md`, `ARCHITECTURE.md`, `DESIGN.md`, `backend/`, `mobile/`).
@@ -83,7 +82,7 @@ Setiap item di `ROADMAP.md` (mis. `E1-S3`, `E2-S1`, `E2-S2`) **wajib** melewati 
 ```text
 git pull main ─▶ /feature-spec ─▶ git checkout -b ─▶ /design-review ─▶ /plan
                                                                         │
-Lapor WA ◀─ PR & Merge ◀─ /review ◀─ /execute ◀─ /tdd ◀─ (/prototype) ◄─┘
+             Lapor WA ◀─ PR & Merge ◀─ /review ◀─ /execute ◀─ (/prototype) ◄─┘
 ```
 
 ### Langkah 1 — Pastikan `main` Terbaru *(Sebelum Mulai Tiket Baru)*
@@ -116,25 +115,21 @@ git pull origin main
 - **Kapan dipakai:** Jika tiketmu membuat halaman Flutter baru atau mengubah layout UI. *(Jika tiket hanya menyentuh backend/logika tanpa ubah UI, lewati langkah ini).*
 - **Persiapan wajib:** Buka file proyek di [design.penpot.app](https://design.penpot.app), aktifkan plugin Penpot MCP sampai berstatus **`Connected`**, baru ketik **`/prototype`**.
 
-### Langkah 6 — `/tdd` *(Menulis Tes Sebelum Kode Produksi)*
-- **Perintah di chat AI:** `"/tdd"`
-- **Yang terjadi:** AI menulis pengujian otomatis lebih dulu (`backend/tests/` untuk PHPUnit dan `mobile/test/` untuk Flutter Widget/Golden Tests) yang kondisinya masih gagal (*Red Phase*) karena kodenya belum dibuat.
-
-### Langkah 7 — `/execute` *(Menulis Kode Sampai Tes Hijau)*
+### Langkah 6 — `/execute` *(Menulis Kode Produksi Polos Tanpa Kode Tes)*
 - **Perintah di chat AI:** `"/execute"`
-- **Yang terjadi:** AI mengimplementasikan kode Backend CI4 dan/atau Mobile Flutter mengikuti Tech Spec `/plan` sampai seluruh test lolos (*Green Phase*).
+- **Yang terjadi:** AI mengimplementasikan kode Backend CI4 dan/atau Mobile Flutter mengikuti Tech Spec `/plan` secara polos tanpa membuat file tes otomatis maupun hook mock di kode produksi (`/tdd` dilewati sesuai kesepakatan tim).
 - **Tips Memahami Kode:** Jika ada fungsi yang terasa membingungkan, **berhenti sejenak dan tanya AI** (*"Jelaskan alur fungsi X dengan bahasa sederhana"*). Ingat: kamu harus bisa menjelaskannya ke dosen!
 
-### Langkah 8 — `/review` *(Audit 4-Tier Sebelum Buat Pull Request)*
+### Langkah 7 — `/review` *(Audit Statis, Build, & Checklist Manual Sebelum PR)*
 - **Perintah di chat AI:** `"/review"`
-- **Yang terjadi:** AI mengaudit kelulusan 4 lapis:
-  1. **Tier 1:** Linter & statis (`php -l`, `flutter analyze` → 0 error/warning) & tidak ada `print()`/`debugPrint()`/token bocor.
-  2. **Tier 2:** Semua tes (`composer test` / `flutter test` + Golden PNG) lulus 100%.
-  3. **Tier 3:** Build sanity (`flutter build bundle` jika ubah mobile) sukses.
-  4. **Tier 4:** Khusus UI Flutter, mengecek langsung hasil PNG Golden / UI sesuai `DESIGN.md`.
+- **Yang terjadi:** AI mengecek kelulusan kualitas:
+  1. **Tier 1 (Statis & Kebersihan):** `php -l` seluruh file PHP, `flutter analyze` → 0 error/warning, serta tidak ada `print()`/`debugPrint()`/token bocor/kode tes terselip.
+  2. **Tier 2 (Mode Manual-Only):** Bypass tes otomatis — digantikan oleh daftar cek uji klik manual.
+  3. **Tier 3 (Build Sanity):** `flutter build bundle` (jika ubah mobile) sukses Exit Code 0.
+  4. **Tier 4 (Inspeksi UI):** Khusus UI Flutter, mengecek kepatuhan `DESIGN.md` dan anti-overflow, lalu kamu menguji langsung alurnya di Emulator Android / Postman.
 - AI juga menandai `[x]` di `ROADMAP.md` dan dokumen epik, lalu **meminta izinmu** untuk commit, push, dan membuka PR di GitHub.
 
-### Langkah 9 — Push, Buat PR, & Squash-Merge ke `main`
+### Langkah 8 — Push, Buat PR, & Squash-Merge ke `main`
 - Setelah kamu balas `"ACC buat PR"`, AI melakukan `git add`, `git commit`, `git push`, dan membuka Pull Request (`Closes #X`) ke `main`.
 - Cek di GitHub: jika status hijau dan tidak ada konflik, lakukan **Squash and Merge** (lapor dulu di grup WA!).
 - **PENTING:** **JANGAN menghapus branch** setelah di-merge! Biarkan branch tetap tersimpan di GitHub sebagai arsip pembelajaran & bukti progres kelompok.
@@ -146,9 +141,9 @@ git pull origin main
 
 1. **Haram Commit Langsung ke `main`:** Semua perubahan wajib lewat branch `feature/issue-XX-...` dan Pull Request.
 2. **Jangan Pindah Branch di Tengah Jalan:** Dari `/design-review` sampai `/review` + PR selesai, tetap di branch yang sama.
-3. **Kesepakatan Baseline Golden Test (1 OS — Windows):** Jika Nabila atau Fatih memakai non-Windows, jangan jalankan `flutter test --update-goldens` sembarangan karena perbedaan render font antar OS bisa membuat test gagal di laptop lain. Minta Sofyan (atau generate di Windows) untuk baseline `.png` Golden.
+3. **Jaga Kode Tetap Polos (0 Kode Tes):** Jangan membuat file di `test/`/`tests/` dan jangan menyisipkan parameter/hook khusus mock ke kode produksi agar semua baris kode mudah dijelaskan di depan dosen.
 4. **Cek `git status` Sebelum Commit:** Pastikan file `.env`, kredensial SMTP/Midtrans/RajaOngkir asli, atau config MCP pribadi tidak ikut ter-commit.
-5. **Aturan 2 Menit Sebelum Merge:** Sebelum menekan *Merge PR*, pastikan pembuat PR benar-benar sudah membaca kodenya dan bisa menceritakan alur datanya secara lisan (`Screen → Provider → ApiService → Controller → Model → MySQL`).
+5. **Aturan 2 Menit Sebelum Merge:** Sebelum menekan *Merge PR*, pastikan pembuat PR benar-benar sudah membaca kodenya, sudah menguji klik langsung di Emulator/Postman, dan bisa menceritakan alur datanya secara lisan (`Screen → Provider → ApiService → Controller → Model → MySQL`).
 
 ---
 
@@ -175,7 +170,7 @@ Target Selesai: <misal: Besok malam>
 [BLOCKER / BUTUH BANTUAN]
 Nama: <Sofyan / Nabila / Fatih>
 Tiket: <E2-XX> (Issue #<Nomor>)
-Tahap Forge: </design-review / /tdd / /execute / /review>
+Tahap Forge: </design-review / /plan / /execute / /review>
 Kendala: <jelaskan error atau kebingungannya secara singkat>
 Yang Sudah Dicoba: <misal: sudah cek .env dan jalankan flutter analyze>
 Butuh Apa: <misal: cek bareng / butuh tabel X dari teman / error MySQL>
@@ -190,7 +185,7 @@ Nama: <Sofyan / Nabila / Fatih>
 Tiket: <E2-XX> (Closes #<Nomor>)
 Link PR: <tempel link PR GitHub>
 Ringkasan: <1-2 kalimat fitur yang selesai>
-Status Audit /review: PASS (composer test / flutter analyze / flutter test hijau)
+Status Audit /review: PASS (php -l / flutter analyze / flutter build bundle hijau + sudah tes manual Emulator/Postman)
 Catatan Khusus: <misal: ada migrasi baru X / belum ada UI baru / aman langsung merge>
 ```
 

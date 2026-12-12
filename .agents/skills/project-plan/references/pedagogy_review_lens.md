@@ -7,10 +7,10 @@
 ---
 
 ## 🚦 1. Kriteria Pemicu & Protokol Eksekusi
-- **Aktif Selektif di Profil `academic`:** Jalankan saat tiket menyentuh logika bisnis, input form/API, database, atau $\ge 4$ berkas (atau saat dipicu manual). Lewati untuk ubah teks/warna kosmetik ringan.
+- **Aktif Selektif di Profil `academic`:** Jalankan saat tiket menyentuh logika bisnis, input form/API, database, atau ≥ 4 berkas (atau saat dipicu manual). Lewati untuk ubah teks/warna kosmetik ringan.
 - **Mode Eksekusi:**
   - *Jika IDE mendukung Sub-Agent read-only (`invoke_subagent` `TypeName="research"`):* Panggil pada berkas rencana/kode utuh untuk meninjau 3 sumbu di bawah secara objektif.
-  - *Fallback Sekuensial:* Agen utama membaca berkas terkait dari bawah ke atas, memeriksa alur input $\rightarrow$ proses $\rightarrow$ output, lalu menyajikan hasil melalui nada ramah Mentor.
+  - *Fallback Sekuensial:* Agen utama membaca berkas terkait dari bawah ke atas, memeriksa alur input → proses → output, lalu menyajikan hasil melalui nada ramah Mentor.
 
 ---
 
@@ -21,12 +21,12 @@
 * **Saat `/review`:** Apakah fitur benar-benar jalan pada alur utama (*happy path*), kasus kosong/null/format salah ditangani aman tanpa crash, serta hak akses dasar (login & kepemilikan data) dijaga di server?
 
 ### Sumbu 2 — *Design & Simplicity* (`[simplicity]` — Sesuai `design50` & ZPD Guard)
-* **Anti Over-Engineering (Wajib Cek):** Apakah rencana/kode memakai `Interface`, `Factory`, `Trait`, `flock()`, `SELECT ... FOR UPDATE`, *cache lock*, atau lapisan abstraksi rumit yang **belum ada 2 implementasi nyatanya**? Jika ya $\rightarrow$ tandai **`[simplicity]`** dan sarankan penyederhanaan menjadi kode datar/linear yang mudah diikuti.
-* **Kontrol Alur & Duplikasi:** Apakah ada `if/else` bersarang terlalu dalam ($>3$ lapis) yang bisa dirapikan dengan *early return*, atau kode *copy-paste* berulang yang lebih rapi dijadikan 1 fungsi bantu sederhana?
+* **Anti Over-Engineering (Wajib Cek):** Apakah rencana/kode memakai `Interface`, `Factory`, `Trait`, `flock()`, `SELECT ... FOR UPDATE`, *cache lock*, atau lapisan abstraksi rumit yang **belum ada 2 implementasi nyatanya**? Jika ya → tandai **`[simplicity]`** dan sarankan penyederhanaan menjadi kode datar/linear yang mudah diikuti.
+* **Kontrol Alur & Duplikasi:** Apakah ada `if/else` bersarang terlalu dalam (> 3 lapis) yang bisa dirapikan dengan *early return*, atau kode *copy-paste* berulang yang lebih rapi dijadikan 1 fungsi bantu sederhana?
 
 ### Sumbu 3 — *Style & Readability* (`[readability]` — Sesuai `style50`)
 * **Penamaan & Kejelasan:** Apakah nama variabel, fungsi, dan file deskriptif (*bukan `x`, `d`, `tmp`*), bebas angka ajaib (*magic numbers*) tanpa nama konstanta, dan konsisten formatnya?
-* **Uji Pemahaman 2 Menit (*Student Ownership Test*):** Apakah mahasiswa semester awal bisa membaca alur fungsi ini dari atas ke bawah dan menjelaskannya saat presentasi/responsi dalam waktu $\le 2$ menit tanpa bingung?
+* **Uji Pemahaman 2 Menit (*Student Ownership Test*):** Apakah mahasiswa semester awal bisa membaca alur fungsi ini dari atas ke bawah dan menjelaskannya saat presentasi/responsi dalam waktu ≤ 2 menit tanpa bingung?
 
 ---
 

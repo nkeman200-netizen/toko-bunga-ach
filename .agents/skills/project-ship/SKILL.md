@@ -2,8 +2,9 @@
 name: project-ship
 description: >-
   SOP Kesiapan Rilis & Demo (/ship). Membungkus aplikasi mahasiswa menjadi rilis profesional dengan pemeriksaan keamanan .env, SemVer, CHANGELOG.md otomatis, dan Cheat Sheet Demo UAS.
-forge_version: "3.6.0"
+forge_version: "3.7.0"
 forged_at: "2026-12-09"
+updated_at: "2026-12-10"
 project_name: "Tunas Mekar Jaya"
 ---
 # SOP KESIAPAN RILIS & DEMO (`/ship`)
@@ -18,14 +19,14 @@ project_name: "Tunas Mekar Jaya"
 ## ⚡ PROACTIVE TRIGGERS (EVENT-DRIVEN INVARIANTS)
 ### Lapisan 1: Universal Process Triggers (Statis — Berlaku untuk 100% Tech Stack)
 * **WHEN pengguna memanggil `/ship`:**  
-  $\implies$ **ALWAYS** jalankan audit kebersihan rahasia (*Secret & `.env` Hygiene*) serta verifikasi `git status` & *production build* Exit Code 0  
-  $\implies$ **BEFORE** menyusun `CHANGELOG.md` atau menentukan nomor versi rilis (Cegah Kebocoran Token ke GitHub Publik).
+  ⇒ **ALWAYS** jalankan audit kebersihan rahasia (*Secret & `.env` Hygiene*) serta verifikasi `git status` & *production build* Exit Code 0  
+  ⇒ **BEFORE** menyusun `CHANGELOG.md` atau menentukan nomor versi rilis (Cegah Kebocoran Token ke GitHub Publik).
 * **WHEN hendak melakukan `git commit` atau menyarankan `git push` rilis:**  
-  $\implies$ **ALWAYS** berhenti total (*Hard Stop*) dan minta konfirmasi eksplisit dari developer  
-  $\implies$ **BEFORE** mengeksekusi mutasi Git permanen apa pun (Hukum Konsensus Modifikasi Fisik).
+  ⇒ **ALWAYS** berhenti total (*Hard Stop*) dan minta konfirmasi eksplisit dari developer  
+  ⇒ **BEFORE** mengeksekusi mutasi Git permanen apa pun (Hukum Konsensus Modifikasi Fisik).
 * **WHEN menemukan item milestone aktif yang belum lulus `/review`:**  
-  $\implies$ **ALWAYS** peringatkan developer dengan jujur (🟢 Verified dari `git status` & `ROADMAP.md`) dan tawarkan menjalankan `/review` terlebih dahulu  
-  $\implies$ **BEFORE** menerbitkan stempel versi rilis resmi.
+  ⇒ **ALWAYS** peringatkan developer dengan jujur (🟢 Verified dari `git status` & `ROADMAP.md`) dan tawarkan menjalankan `/review` terlebih dahulu  
+  ⇒ **BEFORE** menerbitkan stempel versi rilis resmi.
 
 ---
 
@@ -41,7 +42,7 @@ Awali setiap respons di **Baris 1 (Bottom Line First)** dengan status kesiapan r
 ### FASE 1: PRE-FLIGHT SECURITY, SECRET HYGIENE, & BUILD SANITY
 AI **WAJIB** memverifikasi 4 gerbang keselamatan secara fisik di terminal/tool (berlabel 🟢 Verified):
 1. **Audit Kebocoran `.env` & Rahasia:**
-   - Periksa apakah berkas rahasia lokal secara tidak sengaja ikut ter-track oleh Git (`git ls-files .env .env.local .agents/mcp_config.json`). Jika ada yang ter-track $\rightarrow$ 🚨 **BLOCKER!**, pandu segera menghapusnya dari index Git (`git rm --cached <berkas>`) dan pastikan `.gitignore` melindunginya agar tidak diblokir GitHub Push Protection.
+   - Periksa apakah berkas rahasia lokal secara tidak sengaja ikut ter-track oleh Git (`git ls-files .env .env.local .agents/mcp_config.json`). Jika ada yang ter-track → 🚨 **BLOCKER!**, pandu segera menghapusnya dari index Git (`git rm --cached <berkas>`) dan pastikan `.gitignore` melindunginya agar tidak diblokir GitHub Push Protection.
    - Verifikasi `.env.example` sudah mencantumkan seluruh kunci variabel environment yang dibutuhkan tanpa mengisi nilai rahasianya.
    - Pindai cepat kode sumber terhadap indikasi *hardcoded* API key, password, atau token sensitif.
 2. **Kebersihan Working Tree & Sinkronisasi Branch:**

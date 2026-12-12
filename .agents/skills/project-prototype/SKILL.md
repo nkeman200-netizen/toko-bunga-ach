@@ -2,8 +2,9 @@
 name: project-prototype
 description: >-
   SOP Prototyping Visual Interaktif (/prototype). Eksperimen tata letak di kanvas Penpot berbasis CSS Flexbox/Grid dengan perlindungan Konstitusi DESIGN.md, Anti-AI Slop, dan The Visual Contract Gate sebelum koding dimulai.
-forge_version: "3.6.0"
+forge_version: "3.7.0"
 forged_at: "2026-12-09"
+updated_at: "2026-12-10"
 project_name: "Tunas Mekar Jaya"
 ---
 # SOP PROTOTYPING VISUAL & VISUAL CONTRACT GATE (`/prototype`)
@@ -18,14 +19,14 @@ project_name: "Tunas Mekar Jaya"
 ## ⚡ PROACTIVE TRIGGERS (EVENT-DRIVEN INVARIANTS)
 ### Lapisan 1: Universal Process Triggers (Statis — Khusus Tiket Ber-Antarmuka UI)
 * **WHEN pengguna memanggil `/prototype`:**  
-  $\implies$ **ALWAYS** baca `.agents/rules/DESIGN.md` dan seksi `## 🎨 Kontrak Antarmuka` di berkas rencana `docs/specs/issue-XX-...md` secara senyap (*Silent Inspection*)  
-  $\implies$ **BEFORE** menyusun copy atau menggambar satu kotak pun di kanvas Penpot (Kunci Konsistensi Sistem & Ruang Lingkup Fitur).
+  ⇒ **ALWAYS** baca `.agents/rules/DESIGN.md` dan seksi `## 🎨 Kontrak Antarmuka` di berkas rencana `docs/specs/issue-XX-...md` secara senyap (*Silent Inspection*)  
+  ⇒ **BEFORE** menyusun copy atau menggambar satu kotak pun di kanvas Penpot (Kunci Konsistensi Sistem & Ruang Lingkup Fitur).
 * **WHEN merancang tampilan fitur di `/prototype`:**  
-  $\implies$ **ALWAYS** jaga ruang lingkup **100% Per-Fitur (Ticket-Level)** — **DILARANG** merombak ulang `DESIGN.md` seluruh aplikasi tanpa izin DDR eksplisit  
-  $\implies$ **BEFORE** merender komponen ke kanvas (Cegah *Scope Mismatch* & *Frankenstein UI*).
+  ⇒ **ALWAYS** jaga ruang lingkup **100% Per-Fitur (Ticket-Level)** — **DILARANG** merombak ulang `DESIGN.md` seluruh aplikasi tanpa izin DDR eksplisit  
+  ⇒ **BEFORE** merender komponen ke kanvas (Cegah *Scope Mismatch* & *Frankenstein UI*).
 * **WHEN mahasiswa selesai memodifikasi prototipe di Penpot dan ingin lanjut ke `/execute`:**  
-  $\implies$ **ALWAYS** jalankan **The Visual Contract Gate** (rekonsiliasi layar & konstanta backend + audit integritas alur klik) lalu tulis **Prototype Manifest** di `docs/specs/issue-XX-...md`  
-  $\implies$ **BEFORE** mengizinkan transisi ke `/tdd` atau `/execute` (Cegah Field Liar, Salah Konstanta, & *Dead-End Flow*).
+  ⇒ **ALWAYS** jalankan **The Visual Contract Gate** (rekonsiliasi layar & konstanta backend + audit integritas alur klik) lalu tulis **Prototype Manifest** di `docs/specs/issue-XX-...md`  
+  ⇒ **BEFORE** mengizinkan transisi ke `/tdd` atau `/execute` (Cegah Field Liar, Salah Konstanta, & *Dead-End Flow*).
 
 > 📚 **REFERENSI ON-DEMAND WAJIB:**
 > - **Standar Anti-AI Visual/Text Slop, Wikipedia Humanizer, & Web Guidelines:** `references/anti_slop_design_guide.md` *(WAJIB dibaca pada Fase 2 sebelum membuat teks & tata letak).*
@@ -101,11 +102,11 @@ Saat mahasiswa menyatakan desain prototipe selesai (setelah mereka bereksperimen
 - **KASUS A — 100% SELARAS (`✅ VISUAL CONTRACT: PASS`):**
   Seluruh 3 pilar di atas terpenuhi.
   - **Wajib Tulis Prototype Manifest (Anti-Orphaned Prototype):** Catat ringkas ke bagian `## 🎨 Kontrak Antarmuka` pada `docs/specs/issue-XX-...md`: URL/nama file Penpot, nama *Page*, daftar *Board/Frame*, daftar *Play Flow*, cakupan wiring (`X wired, 0 missing`), daftar pengecualian `[PROTOTYPE-ONLY]`, dan status `✅ VISUAL CONTRACT: PASS` (agar `/tdd`, `/execute`, dan sesi berikutnya punya pijakan fisik).
-  $\implies$ Nyatakan **LOLOS** dan arahkan ke gerbang koding: **`/tdd`** atau **`/execute`**!
+  ⇒ Nyatakan **LOLOS** dan arahkan ke gerbang koding: **`/tdd`** atau **`/execute`**!
 
 - **KASUS B — DITEMUKAN DEVIASI KONTRAK / ALUR PUTUS / KONSTANTA MELESET (`🛑 VISUAL CONTRACT: BLOCKED`):**
   Misalnya mahasiswa menambahkan kolom input baru di Penpot yang belum ada di skema database/API, menambah tombol fitur baru, atau menghapus field wajib di `/plan`.
-  $\implies$ **HARD STOP! AI DILARANG KERAS MENGIZINKAN `/execute`!** Sajikan temuan deviasi dengan ramah tanpa menyalahkan, lalu berikan **2 Opsi Rekonsiliasi Netral**:
+  ⇒ **HARD STOP! AI DILARANG KERAS MENGIZINKAN `/execute`!** Sajikan temuan deviasi dengan ramah tanpa menyalahkan, lalu berikan **2 Opsi Rekonsiliasi Netral**:
   1. **Opsi 1 — Sesuaikan Kanvas Penpot ke Kontrak `/plan`:** Hapus/simpan dulu elemen tambahan tersebut untuk tiket berikutnya agar pengerjaan tiket saat ini tetap fokus dan sesuai jadwal.
   2. **Opsi 2 — Perbarui Kontrak Hulu (`/plan` & API/DB):** Jika elemen baru hasil eksperimen visualmu memang krusial untuk fitur ini, kita kembali sebentar ke `/plan` untuk memperbarui skema database & `docs/api/openapi.json` secara resmi sebelum mulai menulis kode di `/execute`.
 

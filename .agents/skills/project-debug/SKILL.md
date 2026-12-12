@@ -2,8 +2,9 @@
 name: project-debug
 description: >-
   SOP Debugging Kode (/debug). Investigasi akar masalah berbasis AST dan bukti sebelum perbaikan.
-forge_version: "3.6.0"
+forge_version: "3.7.0"
 forged_at: "2026-12-09"
+updated_at: "2026-12-10"
 project_name: "Tunas Mekar Jaya"
 ---
 # SOP DEBUGGING KODE (`/debug`)
@@ -18,14 +19,14 @@ project_name: "Tunas Mekar Jaya"
 ## ⚡ PROACTIVE TRIGGERS (EVENT-DRIVEN INVARIANTS)
 ### Lapisan 1: Universal Process Triggers (Statis — Berlaku untuk 100% Tech Stack)
 * **WHEN menerima pesan error, stack trace, atau laporan bug dari pengguna:**  
-  $\implies$ **ALWAYS** periksa file sumber dan verifikasi nomor baris aktual via tool fisik (`view_file` / tool LSP)  
-  $\implies$ **BEFORE** merumuskan hipotesis atau menebak-nebak penyebabnya (The Iron Law of Evidence).
+  ⇒ **ALWAYS** periksa file sumber dan verifikasi nomor baris aktual via tool fisik (`view_file` / tool LSP)  
+  ⇒ **BEFORE** merumuskan hipotesis atau menebak-nebak penyebabnya (The Iron Law of Evidence).
 * **WHEN merumuskan dugaan akar masalah:**  
-  $\implies$ **ALWAYS** sajikan minimal 2 hipotesis arsitektural berspektrum  
-  $\implies$ **BEFORE** menyodorkan vonis tunggal.
+  ⇒ **ALWAYS** sajikan minimal 2 hipotesis arsitektural berspektrum  
+  ⇒ **BEFORE** menyodorkan vonis tunggal.
 * **WHEN hendak melakukan perbaikan bug (patching):**  
-  $\implies$ **ALWAYS** buat atau siapkan automated test yang mereproduksi bug (Red Phase)  
-  $\implies$ **BEFORE** mengubah kode produksi (Cegah Symptom Patching & Regresi Berulang).
+  ⇒ **ALWAYS** buat atau siapkan automated test yang mereproduksi bug (Red Phase)  
+  ⇒ **BEFORE** mengubah kode produksi (Cegah Symptom Patching & Regresi Berulang).
 
 ---
 

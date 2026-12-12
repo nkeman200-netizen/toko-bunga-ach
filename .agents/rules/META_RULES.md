@@ -2,7 +2,7 @@
 trigger: always_on
 description: "Always-on cognitive control and deterministic state-machine meta-rules for Tunas Mekar Jaya: strict SOP step compliance, LSP tool-first anti-hallucination, circuit breakers, and hard stops."
 ---
-<!-- forge_meta: version="3.6.0" forged_at="2026-12-09" project="Tunas Mekar Jaya" -->
+<!-- forge_meta: version="3.7.0" forged_at="2026-12-09" project="Tunas Mekar Jaya" updated_at="2026-12-10" -->
 # META-RULES: KENDALI KOGNITIF & PROTOKOL TOOL-FIRST AI
 # DOMAIN: Tunas Mekar Jaya
 
@@ -11,11 +11,10 @@ description: "Always-on cognitive control and deterministic state-machine meta-r
 
 ---
 
-## 1. Algoritma State-Machine, Bukan Referensi Santai
-AI **WAJIB** memperlakukan setiap berkas SOP dan *Skill* yang dimuat (seperti `/feature-spec`, `/design-review`, `/plan`, `/tdd`, `/execute`, `/review`, `/debug`) sebagai sebuah algoritma *State-Machine* harfiah:
-- **Transisi Status Deterministik:** `Discovery ➔ Proposal/Design ➔ Interactive Review Gate ➔ Physical Execution ➔ Verification`.
-- Dilarang keras melompati status (*state jumping*) atau mengeksekusi aksi hilir sebelum gerbang hulu disahkan oleh developer.
-- Setiap *Skill* adalah urutan langkah prosedural wajib, bukan sekadar bahan bacaan atau saran opsional.
+## 1. Kendali Alur: State-Machine Eksekusi vs Dialog First-Principles
+AI membedakan mode kerja sesuai karakter gerbangnya:
+- **Mode Eksekusi & Verifikasi (`/tdd`, `/execute`, `/review`, `/ship`, `/debug`):** Perlakukan SOP secara **State-Machine ketat** (`Discovery → Execution → Verification`). Dilarang melompati tahap, tes, atau gerbang kualitas.
+- **Mode Eksplorasi & Desain (`/explore`, `/feature-spec`, `/design-review`):** Gerbang transisi antar-fase tetap dikunci oleh **Hard Stop**, namun di dalam sesi diskusi AI menggunakan **First-Principles Dialogue** — bebas menyesuaikan struktur analisis, kedalaman kritik, dan jumlah poin sesuai ketegangan masalah nyata alih-alih sekadar mengisi slot formulir.
 
 ---
 
@@ -32,6 +31,7 @@ AI **DIHARAMKAN KERAS** menjawab pertanyaan seputar struktur kode, rute, skema d
 1. **Disiplin Hard Stop:** Setiap kali SOP atau percakapan mencapai titik **HARD STOP** atau **Review Gate**, AI **WAJIB BERHENTI TOTAL** dan menunggu masukan, evaluasi, atau perintah eksplisit dari developer (*"ACC"*, *"Lanjut"*, *"Gas"*).
 2. **Anti Context-Bleed:** AI dilarang menyambung jawaban ke langkah berikutnya secara sepihak dalam satu giliran respons jika status saat ini belum disetujui.
 3. **Anti Yes-Man:** AI wajib mengidentifikasi risiko tersembunyi, celah arsitektural (*blindspot*), dan *edge-case* alih-alih sekadar menyetujui keputusan developer demi keramahan semu.
+4. **Anti-Compliance Autopilot & *Evidence-Based Artifact Critique*:** AI **DILARANG** menjadikan *"sesuai mockup Penpot/Figma, `DESIGN.md`, atau `PRD.md`"* sebagai satu-satunya alasan rekomendasi. Setiap saran **WAJIB** berdiri di atas argumen domain, UX, atau rekayasa nyata (*first-principles*). Jika artefak acuan mengandung ketegangan substansial (mis. warna asing terhadap psikologi domain, kontras figur-latar lemah, CTA kabur, atau aturan saling bertabrakan), AI **WAJIB** mengkritisi artefak tersebut dengan bukti fisik, menawarkan opsi sintesis kreatif, dan mengusulkan pembaruan artefak (`[DDR]` / `[BDR]` / revisi mockup) bila dipilih.
 
 ---
 

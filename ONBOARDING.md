@@ -48,35 +48,26 @@ Proyek **Tunas Mekar Jaya** mengaktifkan 4 alat bantu AI: **`Agent-LSP`**, **`MC
 
 ---
 
-## 3. Toolchain Backend (CodeIgniter 4 + MySQL) & Mobile (Flutter + Golden Tests)
+## 3. Toolchain Backend (CodeIgniter 4 + MySQL) & Mobile (Flutter — Mode Manual-Only)
 
 ### A. Backend REST API (`backend/` — CodeIgniter 4, Tier `academic`)
 - Pastikan **PHP 8.x** (`php -v`), **Composer** (`composer --version`), dan **MySQL/MariaDB** (XAMPP/Laragon/Docker) berjalan lokal.
-- Jalankan unit/feature test backend dari folder `backend/` menggunakan PHPUnit bawaan CI4:
-  ```bash
-  composer test
-  # atau
-  vendor/bin/phpunit
+- Verifikasi sintaks PHP sebelum `/review` atau PR dari folder `backend/`:
+  ```powershell
+  Get-ChildItem -Recurse app -Filter *.php | ForEach-Object { php -l $_.FullName }
   ```
-- *(Catatan Profil `academic`: Proyek ini **tidak** menggunakan OpenAPI Spec Exporter maupun OpenAPI Scorecard; dokumentasi format request/response JSON dicatat ringkas langsung di dokumen Tech Spec `/plan`).*
+- *(Catatan Profil `academic`: Proyek ini **tidak** memakai OpenAPI Scorecard maupun folder `tests/` otomatis; verifikasi fungsional endpoint dilakukan langsung melalui Postman / Flutter Emulator dengan kode produksi yang polos).*
 
-### B. Mobile Client (`mobile/` — Flutter + Pragmatic Testing + Golden Tests)
-*(Catatan: Proyek ini adalah aplikasi mobile Flutter — **JANGAN** menginstal Playwright atau `@playwright/test` via npm).*
+### B. Mobile Client (`mobile/` — Flutter + Inspeksi Statis & Emulator)
+*(Catatan: Proyek ini adalah aplikasi mobile Flutter dalam **Mode Manual-Only** — **JANGAN** menginstal Playwright, dan tim meniadakan folder `test/` maupun hook mock di `lib/` agar seluruh kode 100% polos dan mudah dijelaskan saat sidang).*
 
 1. Pastikan **Flutter SDK** (`flutter doctor`) berjalan bersih dengan Android Emulator atau perangkat Android fisik.
 2. Selalu jalankan 2 perintah verifikasi dasar sebelum `/review`:
    ```bash
    flutter analyze
-   flutter test
+   flutter build bundle
    ```
-3. **Panduan Wajib *Flutter Golden Tests* (Anti *Font-Rendering Drift*):**
-   Karena tim sepakat menggunakan **`Flutter Golden Tests`** (`matchesGoldenFile`) untuk menjaga tampilan UI utama tetap konsisten:
-   - **Bundel Font Statis `.ttf`:** Seluruh font UI (`Plus Jakarta Sans`) **wajib** dibundel lokal sebagai file `.ttf` di `mobile/assets/fonts/` dan didaftarkan di `pubspec.yaml` (serta dimuat di `flutter_test_config.dart`), **bukan** diambil dinamis via internet saat tes berjalan.
-   - **Kesepakatan 1 OS Baseline:** Perbedaan sistem operasi (Windows vs macOS vs Linux) menghasilkan render sub-piksel font yang sedikit berbeda. Tim Kelompok 5 **wajib menyepakati 1 OS yang sama** (misal seluruh pembaruan PNG baseline dilakukan di **Windows**) saat menjalankan perintah update golden:
-     ```bash
-     flutter test --update-goldens
-     ```
-   - Setelah memperbarui file Golden PNG dan di-merge ke `main`, beritahu anggota tim lain untuk `git pull origin main` dan menjalankan `flutter test`.
+3. Lalu lakukan uji klik langsung di Android Emulator (`flutter run`) terhadap alur yang baru dibuat sebelum melakukan merge ke `main`.
 
 ---
 

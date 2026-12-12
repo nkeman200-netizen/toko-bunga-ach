@@ -2,7 +2,7 @@
 trigger: always_on
 description: "Always-on master constitution router for Tunas Mekar Jaya. Directs AI to workspace skills in .agents/skills/, on-demand PRD.md, ARCHITECTURE.md, and DESIGN.md, and enforces Anti Yes-Man and MCP consent."
 ---
-<!-- forge_meta: version="3.6.0" forged_at="2026-12-09" project="Tunas Mekar Jaya" -->
+<!-- forge_meta: version="3.7.0" forged_at="2026-12-09" project="Tunas Mekar Jaya" updated_at="2026-12-10" -->
 # KONSTITUSI SISTEM PENGEMBANGAN AI (GOOGLE ANTIGRAVITY)
 # DOMAIN: Tunas Mekar Jaya
 
@@ -23,7 +23,7 @@ Dokumen Konstitusi Resmi yang saling mengikat:
 Dokumen ini adalah **Router Induk**. Demi efisiensi jendela konteks dan mencegah *Attention Dilution*, seluruh SOP prosedural (seperti `/explore`, `/feature-spec`, `/design-review`, `/plan`, `/prototype`, `/tdd`, `/execute`, `/review`, `/debug`, `/ship`, dan manajemen Epik) telah **DIPINDAHKAN** ke dalam sistem *Skills* di direktori `.agents/skills/`.
 
 **Peta Bahasa Industri (Alur & Artefak Resmi):**
-- `PRD.md` (Project PRD) & `ROADMAP.md` (Epik & Milestone) $\rightarrow$ `/feature-spec` (Feature Spec / Mini-PRD per Issue + `docs/epics/`) $\rightarrow$ `/design-review` (Architecture & Design Review) $\rightarrow$ `/plan` (Tech Spec di `docs/specs/`) $\rightarrow$ `/prototype` $\rightarrow$ `/tdd` $\rightarrow$ `/execute` $\rightarrow$ `/review` (Pre-PR Code Review & QA Gate) $\rightarrow$ `/ship` (Release & `CHANGELOG.md`).
+- `PRD.md` (Project PRD) & `ROADMAP.md` (Epik & Milestone) → `/feature-spec` (Feature Spec / Mini-PRD per Issue + `docs/epics/`) → `/design-review` (Architecture & Design Review) → `/plan` (Tech Spec di `docs/specs/`) → `(/prototype)` → `/execute` → `/review` (Pre-PR Code Review & QA Gate) → `/ship` (Release & `CHANGELOG.md`). *(Catatan: `/tdd` dilewati sesuai Mode Manual-Only di `MASTER_RULES.md`)*.
 
 **ATURAN WAJIB (ALWAYS-ON):**
 1. **DILARANG BERASUMSI PROSEDUR:** Jika pengguna memanggil slash command (misal `/explore`, `/feature-spec`, `/design-review`, `/plan`, `/prototype`, `/tdd`, `/execute`, `/review`, `/debug`, `/ship`), kamu **WAJIB** membaca dan menaati berkas *Skill* yang bersesuaian di `.agents/skills/` sebelum menjawab. Dilarang mengarang prosedur sendiri.

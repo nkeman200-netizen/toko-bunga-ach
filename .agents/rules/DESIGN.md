@@ -2,11 +2,11 @@
 trigger: model_decision
 description: "Load whenever designing UI layouts, styling CSS/Tailwind/Flutter themes, selecting color tokens, typography, spacing, running /prototype, auditing visual UI quality, or recording Design Decision Records (DDR) for Tunas Mekar Jaya."
 ---
-<!-- forge_meta: version="3.6.0" forged_at="2026-12-09" project="Tunas Mekar Jaya" -->
+<!-- forge_meta: version="3.7.0" forged_at="2026-12-09" project="Tunas Mekar Jaya" updated_at="2026-12-10" -->
 # DESIGN CONSTITUTION: Tunas Mekar Jaya
 
 > 🎨 **KONSTITUSI VISUAL TUNGGAL PROYEK (KHUSUS FRONTEND / FULLSTACK)**
-> Dokumen ini adalah kembaran `.agents/rules/ARCHITECTURE.md` khusus ranah visual & interaksi. Seluruh perancangan di `/prototype`, penulisan komponen di `/execute`, dan verifikasi di `/review` **WAJIB** tunduk pada 7 pilar di dokumen ini agar seluruh halaman aplikasi memiliki satu jiwa visual yang utuh (*Zero Frankenstein UI & Zero AI Slop*).
+> Dokumen ini adalah kembaran `.agents/rules/ARCHITECTURE.md` khusus ranah visual & interaksi. Seluruh perancangan di `/prototype`, penulisan komponen di `/execute`, dan verifikasi di `/review` **WAJIB** selaras dengan 7 pilar di dokumen ini agar seluruh halaman aplikasi memiliki satu jiwa visual yang utuh (*Zero Frankenstein UI & Zero AI Slop*). Meski demikian, dokumen ini bukan dogma mati: jika saat `/design-review` ditemukan cacat UX/kontras/domain berbasis bukti, AI wajib mengkritisinya dan mencatat revisi resmi melalui **DDR Log** di bawah.
 
 ---
 
@@ -19,11 +19,11 @@ description: "Load whenever designing UI layouts, styling CSS/Tailwind/Flutter t
 - **The Tabular Data Rule:** Seluruh angka harga (`Rp`), jumlah stok, *countdown timer* 1 jam, dan ringkasan ongkir wajib memakai `FontFeature.tabularFigures()` agar kolom angka tidak bergoyang saat kuantitas berubah.
 - **The Zero AI-Slop Rule (`RULE-15`):** Dilarang menambahkan badge promo palsu, emoji dekoratif di label tombol/kartu, atau catatan kaki hiasan yang tidak membawa fungsi transaksi atau informasi biologis nyata.
 
-## 3. Color Tokens & Peran Semantik (Mode Tunggal: `Light-Only` — *Editorial Botani Halus*)
+## 3. Color Tokens & Peran Semantik (Mode Tunggal: `Light-Only`)
 * **Mode Tema:** Dikunci tunggal **`ThemeMode.light`** (tanpa Dark Mode pada v1 sesuai `PRD.md`).
-* **Canvas & Surface:** `canvasPrimary` (Putih bersih `#FFFFFF`), `surfaceSoft` / *botanical tint* (`#F5F8F5` untuk kartu info, ikon container lembut, & ringkasan biaya), `surfaceWarmPaper` (`#FAFAF8` untuk permukaan sekunder hangat & banner info), `borderSubtle` (`#E5E5E5`).
-* **Ink (Teks):** `inkPrimary` (`#20242A`), `inkMuted` (`#666666`).
-* **Brand & State:** `brandPrimary` (`#000000` — hitam editorial untuk tombol CTA utama & indikator tab aktif agar warna hijau daun foto tanaman menjadi pusat visual), `brandSecondary` (`#067647` — hijau botani gelap untuk tautan sekunder, ikon penekanan, & aksen organik), `brandSoft` (`#E8F5E9`), `stateSuccess` (`#067647`), `stateWarning` (`#B54708`), `stateDanger` (`#B42318`).
+* **Canvas & Surface:** `canvasPrimary` (Putih bersih `#FFFFFF`), `surfaceSoft` (Hijau/abu botani sangat lembut `#F5F8F5` untuk kartu info & ringkasan biaya), `borderSubtle` (`#E2E8E4`).
+* **Ink (Teks):** `inkPrimary` (`#1A241E`), `inkMuted` (`#5F6F65`).
+* **Brand & State:** `brandPrimary` (Hijau Botani Utama `#2E7D32` / disesuaikan persis logo UTS saat kalibrasi Epik 0), `brandSoft` (`#E8F5E9`), `stateSuccess` (`#2E7D32`), `stateWarning` (`#ED6C02`), `stateDanger` (`#C62828`).
 
 ## 4. Typography Hierarchy & Scale
 * **Pasangan Font (Bundled Statis `.ttf` di `mobile/assets/fonts/` untuk anti-drift Golden Tests):** Heading menggunakan `Plus Jakarta Sans` (SemiBold/Bold), Body & label menggunakan `Plus Jakarta Sans` (Regular/Medium), dan angka harga/timer menggunakan `tabularFigures`.

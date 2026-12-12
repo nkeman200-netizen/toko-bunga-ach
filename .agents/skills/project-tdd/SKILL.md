@@ -9,6 +9,11 @@ project_name: "Tunas Mekar Jaya"
 # SOP TEST-DRIVEN DEVELOPMENT (`/tdd`)
 # DOMAIN: Tunas Mekar Jaya
 
+## ⛔ STATUS DI REPOSITORI INI: DINONAKTIFKAN (MODE MANUAL-ONLY)
+Sesuai kesepakatan tim di `.agents/rules/MASTER_RULES.md`, proyek **Tunas Mekar Jaya** menggunakan mode **tanpa kode tes otomatis** (`mobile/test/` & `backend/tests/` ditiadakan agar kode produksi tetap polos dan 100% mudah dijelaskan saat sidang UAS). Jika pengguna memanggil `/tdd`, ingatkan secara ramah bahwa langkah ini dilewati dan langsung arahkan ke `/execute` (atau `/prototype` bila UI baru belum didesain).
+
+---
+
 ## 📦 OUTPUT ARTIFACTS MAPPING
 | Aksi / Permintaan | Artefak Hasil Kerja | Lokasi Penyimpanan Fisik |
 | :--- | :--- | :--- |

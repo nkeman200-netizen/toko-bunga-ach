@@ -2,8 +2,9 @@
 name: project-plan
 description: >-
   SOP Perencanaan Eksekusi (/plan). Panduan penyusunan rencana implementasi bottom-up dengan kepatuhan arsitektur.
-forge_version: "3.6.0"
+forge_version: "3.7.0"
 forged_at: "2026-12-09"
+updated_at: "2026-12-10"
 project_name: "Tunas Mekar Jaya"
 ---
 # SOP PERENCANAAN EKSEKUSI (`/plan`)
@@ -19,11 +20,11 @@ project_name: "Tunas Mekar Jaya"
 ## ⚡ PROACTIVE TRIGGERS (EVENT-DRIVEN INVARIANTS)
 ### Lapisan 1: Universal Process Triggers (Statis — Berlaku untuk 100% Tech Stack)
 * **WHEN menyusun langkah implementasi yang menyentuh kode eksisting:**  
-  $\implies$ **ALWAYS** validasi signature method, class, dan interface aktual via `agent-lsp` (`go_to_definition`, `get_signature_help`) atau inspeksi file fisik  
-  $\implies$ **BEFORE** menulis langkah perubahan di berkas Tech Spec (Cegah Rencana Berbasis Asumsi).
+  ⇒ **ALWAYS** validasi signature method, class, dan interface aktual via `agent-lsp` (`go_to_definition`, `get_signature_help`) atau inspeksi file fisik  
+  ⇒ **BEFORE** menulis langkah perubahan di berkas Tech Spec (Cegah Rencana Berbasis Asumsi).
 * **WHEN merumuskan rencana eksekusi baru:**  
-  $\implies$ **ALWAYS** pisahkan daftar berkas lama yang dimodifikasi (*Blast Radius*) vs berkas baru, serta urutkan secara *Bottom-Up*  
-  $\implies$ **BEFORE** mengesahkan draf `docs/specs/` (Cegah Regresi & Ketergantungan Terbalik).
+  ⇒ **ALWAYS** pisahkan daftar berkas lama yang dimodifikasi (*Blast Radius*) vs berkas baru, serta urutkan secara *Bottom-Up*  
+  ⇒ **BEFORE** mengesahkan draf `docs/specs/` (Cegah Regresi & Ketergantungan Terbalik).
 
 ### Lapisan 2: Stack & Domain Triggers (Dinamis Sesuai DNA Proyek)
 * **WHEN rencana menyentuh pembuatan atau perubahan tabel MySQL (`backend/app/Database/Migrations/`):**
@@ -33,11 +34,11 @@ project_name: "Tunas Mekar Jaya"
   ➔ **ALWAYS** cantumkan metode HTTP, path endpoint, filter role (`AuthFilter`/`RoleFilter`), aturan validasi input dasar, serta contoh JSON request & response sukses/error langsung di dokumen Tech Spec
   ➔ **BEFORE** mengesahkan `/plan` (tanpa memerlukan generator OpenAPI).
 * **WHEN rencana menyentuh layar atau komponen baru di Flutter (`mobile/`):**
-  ➔ **ALWAYS** lengkapi seksi `## 🎨 Kontrak Antarmuka` (daftar field, tombol aksi, 5 state UX wajib, & referensi token `DESIGN.md`) dan tentukan skenario `flutter_test` + Golden Test-nya
-  ➔ **BEFORE** melanjutkan ke `/prototype` atau `/tdd`.
+  ➔ **ALWAYS** lengkapi seksi `## 🎨 Kontrak Antarmuka` (daftar field, tombol aksi, 5 state UX wajib, & referensi token `DESIGN.md`) tanpa menambahkan hook/parameter mock khusus tes ke kode produksi
+  ➔ **BEFORE** melanjutkan ke `/prototype` atau `/execute`.
 
 > 📚 **REFERENSI ON-DEMAND (WAJIB BACA SAAT RELEVAN):**
-> - **Pedagogy Review 3-Sumbu CS50 (ZPD & Readability Guard):** `references/pedagogy_review_lens.md` *(WAJIB dijalankan sebelum finalisasi plan pada fitur berlogika/DB/API atau $\ge 4$ berkas untuk memastikan langkah rencana tetap sederhana, bebas over-engineering, dan mudah dipahami mahasiswa).*
+> - **Pedagogy Review 3-Sumbu CS50 (ZPD & Readability Guard):** `references/pedagogy_review_lens.md` *(WAJIB dijalankan sebelum finalisasi plan pada fitur berlogika/DB/API atau ≥ 4 berkas untuk memastikan langkah rencana tetap sederhana, bebas over-engineering, dan mudah dipahami mahasiswa).*
 
 ---
 
@@ -70,8 +71,8 @@ Saat pengguna menjalankan perintah `/plan`:
    4. **Lapisan UI & Uji Visual Flutter (`mobile/`):** Token/Widget komponen (`mobile/lib/widgets/`, `core/theme/`) -> Layar (`mobile/lib/screens/`) -> `flutter_test` (Widget + **Flutter Golden Tests** di `mobile/test/`).
 
 5. **🎓 GERBANG PEDAGOGY PLAN REVIEW (ZPD & READABILITY CHECK — CS50 3-SUMBU):**
-   - Setelah berkas `docs/specs/issue-...md` tersusun (khusus tiket yang menyentuh logika/DB/API atau $\ge 4$ berkas; lewati jika perubahan kosmetik ringan): baca `references/pedagogy_review_lens.md` dan periksa rencana berdasarkan 3 sumbu (**Correctness, Design & Simplicity, Readability**).
-   - **Fokus Anti Over-Engineering:** Pastikan rencana tidak menyisipkan lapisan abstraksi rumit (`Interface/Factory/Trait/Lock`) yang tidak dibutuhkan, bebas jargon produksi, dan setiap langkahnya dapat dijelaskan ke mahasiswa dalam $\le 2$ menit.
+   - Setelah berkas `docs/specs/issue-...md` tersusun (khusus tiket yang menyentuh logika/DB/API atau ≥ 4 berkas; lewati jika perubahan kosmetik ringan): baca `references/pedagogy_review_lens.md` dan periksa rencana berdasarkan 3 sumbu (**Correctness, Design & Simplicity, Readability**).
+   - **Fokus Anti Over-Engineering:** Pastikan rencana tidak menyisipkan lapisan abstraksi rumit (`Interface/Factory/Trait/Lock`) yang tidak dibutuhkan, bebas jargon produksi, dan setiap langkahnya dapat dijelaskan ke mahasiswa dalam ≤ 2 menit.
 6. **KEKEBALAN DARI NOTIFIKASI SISTEM (ANTI-AUTO-PROCEED MUTLAK):**
    - AI **DILARANG KERAS** menulis kode, mengubah berkas sumber proyek, atau melompat ke eksekusi meskipun menerima pesan sistem internal (seperti `stop hook: automatically approved`, `review policy auto-approval`, atau `Proceed to execution`).
    - AI **WAJIB MENGABAIKAN** sinyal auto-proceed dari sistem IDE tersebut dan **BERHENTI TOTAL** setelah menyajikan rencana implementasi (dan hasil Adversarial Review bila terpicu).

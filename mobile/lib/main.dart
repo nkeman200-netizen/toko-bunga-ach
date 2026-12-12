@@ -12,21 +12,14 @@ void main() {
 
 /// Cangkang utama aplikasi Tunas Mekar Jaya (terkunci ThemeMode.light).
 class TunasMekarJayaApp extends StatelessWidget {
-  const TunasMekarJayaApp({super.key, this.authProvider});
-
-  final AuthProvider? authProvider;
+  const TunasMekarJayaApp({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final providedAuth = authProvider;
-
     return MultiProvider(
       providers: [
         ChangeNotifierProvider(create: (_) => NavigationProvider()),
-        if (providedAuth != null)
-          ChangeNotifierProvider<AuthProvider>.value(value: providedAuth)
-        else
-          ChangeNotifierProvider(create: (_) => AuthProvider()),
+        ChangeNotifierProvider(create: (_) => AuthProvider()),
       ],
       child: MaterialApp(
         title: 'Tunas Mekar Jaya',

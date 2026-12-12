@@ -15,7 +15,6 @@ class OtpMailer
     public function sendPasswordResetOtp(string $recipientEmail, string $recipientName, string $otpCode, int $ttlMinutes): bool
     {
         $emailConfig = config('Email');
-        // Memakai shared instance Services::email() agar Services::injectMock('email', ...) di PHPUnit aktif otomatis.
         $email = Services::email();
 
         $fromEmail = $emailConfig->fromEmail !== '' ? $emailConfig->fromEmail : 'no-reply@tunasmekarjaya.local';

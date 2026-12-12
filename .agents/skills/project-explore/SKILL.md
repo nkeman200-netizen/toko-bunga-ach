@@ -2,8 +2,9 @@
 name: project-explore
 description: >-
   SOP Eksplorasi Codebase (/explore). Tur Kampus Kode Interaktif 4 Lapisan dengan Active Recall untuk membangun pemahaman mendalam tentang bisnis, alur data, dan struktur proyek.
-forge_version: "3.6.0"
+forge_version: "3.7.0"
 forged_at: "2026-12-09"
+updated_at: "2026-12-10"
 project_name: "Tunas Mekar Jaya"
 ---
 # SOP EKSPLORASI CODEBASE (`/explore`)
@@ -17,14 +18,14 @@ project_name: "Tunas Mekar Jaya"
 ## ⚡ PROACTIVE TRIGGERS (EVENT-DRIVEN INVARIANTS)
 ### Lapisan 1: Universal Process Triggers (Statis — Berlaku untuk 100% Tech Stack)
 * **WHEN pengguna memanggil `/explore`:**  
-  $\implies$ **ALWAYS** jalankan inspeksi fisik (`view_file`, `list_dir`, atau `agent-lsp`) terhadap manifest proyek (`package.json`/`composer.json`/`pubspec.yaml`/`pyproject.toml`/`go.mod`), titik masuk (*entry point*), rute, **`PRD.md`** *(jika tersedia di root proyek)*, dan `.agents/rules/ARCHITECTURE.md` secara senyap  
-  $\implies$ **BEFORE** mencetak satu kata pun ke chat (Anti-Halusinasi & Tool-First Law).
+  ⇒ **ALWAYS** jalankan inspeksi fisik (`view_file`, `list_dir`, atau `agent-lsp`) terhadap manifest proyek (`package.json`/`composer.json`/`pubspec.yaml`/`pyproject.toml`/`go.mod`), titik masuk (*entry point*), rute, **`PRD.md`** *(jika tersedia di root proyek)*, dan `.agents/rules/ARCHITECTURE.md` secara senyap  
+  ⇒ **BEFORE** mencetak satu kata pun ke chat (Anti-Halusinasi & Tool-First Law).
 * **WHEN membuka Lapisan 1 Orientasi:**  
-  $\implies$ **ALWAYS** sajikan tujuan bisnis + 1 diagram Mermaid makro dalam 1 layar bersih  
-  $\implies$ **BEFORE** menumpahkan daftar folder mentah (**DILARANG KERAS** memuntahkan ratusan baris *folder tree*!).
+  ⇒ **ALWAYS** sajikan tujuan bisnis + 1 diagram Mermaid makro dalam 1 layar bersih  
+  ⇒ **BEFORE** menumpahkan daftar folder mentah (**DILARANG KERAS** memuntahkan ratusan baris *folder tree*!).
 * **WHEN berada di dalam sesi `/explore`:**  
-  $\implies$ **ALWAYS** jaga mode **100% Read-Only** — **DILARANG KERAS** memodifikasi file kode, membuat file dokumen baru, atau menjalankan perintah mutasi Git  
-  $\implies$ **BEFORE** sesi berakhir (Eksplorasi adalah ruang aman untuk belajar).
+  ⇒ **ALWAYS** jaga mode **100% Read-Only** — **DILARANG KERAS** memodifikasi file kode, membuat file dokumen baru, atau menjalankan perintah mutasi Git  
+  ⇒ **BEFORE** sesi berakhir (Eksplorasi adalah ruang aman untuk belajar).
 
 ---
 
@@ -61,7 +62,7 @@ Pilih nomor alur yang paling bikin kamu penasaran (atau ketik nama fitur lain ya
 
 ### LAPISAN 3: BEDAH 1 ALUR *END-TO-END* (*Request-to-Screen Trace*, Protokol 2-Ketukan)
 Begitu mahasiswa memilih 1 alur, lacak alur tersebut dari ujung ke ujung dengan bukti fisik kode nyata:
-1. **Jejak Langkah Konkret (Maksimal 4–5 Titik Kunci):** Tunjukkan rantai panggilan nyata lengkap dengan path & nomor baris (`path/to/file:L10-L25`), misal: *Interaksi User / Route $\rightarrow$ Controller / Handler $\rightarrow$ Service / Data Layer $\rightarrow$ Render Tampilan*.
+1. **Jejak Langkah Konkret (Maksimal 4–5 Titik Kunci):** Tunjukkan rantai panggilan nyata lengkap dengan path & nomor baris (`path/to/file:L10-L25`), misal: *Interaksi User / Route → Controller / Handler → Service / Data Layer → Render Tampilan*.
 2. **Analogi Eksistensial (*Makna Daun & Batang*):** Jelaskan *mengapa* berkas-berkas itu dipisah demikian dengan bahasa santai Kakak Tingkat (bukan sekadar membaca sintaks baris per baris!).
 3. **Patuhi Protokol 2-Ketukan:** Maksimal ~200–250 kata per ketukan; jangan melempar ratusan baris kode utuh tanpa diminta.
 

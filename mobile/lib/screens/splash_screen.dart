@@ -10,14 +10,7 @@ import 'main_shell_screen.dart';
 
 /// Layar pembuka otomatis 1,5 detik (`FR-1`, `DEC-9`) dengan pemulihan sesi token.
 class SplashScreen extends StatefulWidget {
-  const SplashScreen({
-    super.key,
-    this.duration = const Duration(milliseconds: 1500),
-    this.autoNavigate = true,
-  });
-
-  final Duration duration;
-  final bool autoNavigate;
+  const SplashScreen({super.key});
 
   @override
   State<SplashScreen> createState() => _SplashScreenState();
@@ -32,13 +25,11 @@ class _SplashScreenState extends State<SplashScreen> {
   void initState() {
     super.initState();
 
-    if (widget.autoNavigate) {
-      _timer = Timer(widget.duration, () {
-        _timerDone = true;
-        _tryNavigate();
-      });
-      Future<void>.microtask(_restoreSession);
-    }
+    _timer = Timer(const Duration(milliseconds: 1500), () {
+      _timerDone = true;
+      _tryNavigate();
+    });
+    Future<void>.microtask(_restoreSession);
   }
 
   Future<void> _restoreSession() async {

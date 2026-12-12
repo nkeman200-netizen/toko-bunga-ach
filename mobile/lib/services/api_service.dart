@@ -36,14 +36,8 @@ class AuthSessionResult {
 
 /// Layanan HTTP datar untuk berkomunikasi dengan Backend REST API CodeIgniter 4.
 class ApiService {
-  ApiService({
-    http.Client? client,
-    String? baseUrl,
-  })  : _client = client ?? http.Client(),
-        _baseUrl = baseUrl ?? ApiConfig.baseUrl;
-
-  final http.Client _client;
-  final String _baseUrl;
+  final http.Client _client = http.Client();
+  final String _baseUrl = ApiConfig.baseUrl;
 
   static const Duration _defaultTimeout = Duration(seconds: 10);
 

@@ -6,12 +6,9 @@ import '../services/api_service.dart';
 
 /// Mengelola status sesi login, persistensi token di shared_preferences, dan peran akun.
 class AuthProvider extends ChangeNotifier {
-  AuthProvider({ApiService? apiService})
-      : _apiService = apiService ?? ApiService();
-
   static const String tokenStorageKey = 'auth_token';
 
-  final ApiService _apiService;
+  final ApiService _apiService = ApiService();
 
   UserModel? _user;
   String? _token;
